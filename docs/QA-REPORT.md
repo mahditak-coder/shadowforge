@@ -39,7 +39,7 @@
 | بستهٔ بدون مجوز INTERNET | PASS | `badging`, `local_assets: true` |
 | قفل افقی + تمامصفحه | PASS | `landscape: true`, `immersive: true` |
 | فایلهای حیاتی داخل APK | PASS | `classes.dex`, `assets/index.html`, `assets/js/game.js`, GLB و Three.js محلی |
-| SHA-256 | PASS | `682e34f490fa6868d7ca7820a35eecac2c71e3006f4c04ec7909f9224e26a06f` |
+| SHA-256 | PASS | `ea9298b5e96c6609b480bee9ab16b0c85b16b870814891c7dba7c4d24a720c3f` |
 | نصب/اجرای روی دستگاه | NOT TESTED | بدون adb device |
 
 ## یادداشت صداقت

@@ -71,7 +71,7 @@ REAL Chromium + CDP (`node build/run_qa.mjs`), خروجی: `build/qa-report.json
 ## ۶٫ تحویل
 
 - **مسیر APK:** `/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.0.0-vc10000/app-release.apk`
-- **SHA-256:** `682e34f490fa6868d7ca7820a35eecac2c71e3006f4c04ec7909f9224e26a06f`
+- **SHA-256:** `ea9298b5e96c6609b480bee9ab16b0c85b16b870814891c7dba7c4d24a720c3f`
 - **بسته:** `com.aifactory.test.shadowforge` · نسخهٔ ۱٫۰٫۰ (versionCode 10000) · امضاشده با کلید آزمایشی موجود
 - **Commit:** `26405eb8bf0d66bd9d8208559e3010872044f837`
 - **HEAD:** `26405eb` روی شاخهٔ `game/shadowforge-v1` (مخزن مستقل `projects/shadowforge`)
