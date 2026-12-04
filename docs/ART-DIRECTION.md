@@ -22,8 +22,6 @@
 - جنگجوی یخی: زره آبی، شانهپوش خز، تبر یخی با خارها.
 - قاتل سایه: بنفش تیره، ماسک، شال، دو خنجر.
 
-(Farsi typo "肩" and "not" need fixing below.)
-
 ## انیمیشن
 کلیپها با `AnimationClip` و `QuaternionKeyframeTrack` روی مفاصل نامگذاریشده ساخته میشوند و توسط `AnimationMixer` با محو متقاطع (cross-fade) اجرا میشوند. ماشین حالت: idle / walk / run / attack / attack2 / attack3 / hit / dodge / death / cast. انتقالها ۰٫۱۲ ثانیهایاند.
 

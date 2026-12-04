@@ -399,7 +399,7 @@ function buildClips(cfg) {
   };
 }
 
-/* ---- ماشین状态 ---- */
+/* ---- ماشین حالت ---- */
 export class CharacterStateMachine {
   constructor(actor) {
     this.actor = actor; this.current = 'idle'; this.prev = 'idle'; this.time = 0;

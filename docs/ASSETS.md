@@ -17,4 +17,3 @@
 - **GLB خارجی / Asset تجاری:** هیچکدام استفاده نشد تا پروژه مستقل و بدون مسائل مجوز بماند.
 - **Secretها:** توکن Cloudflare در `AI-Factory/config/` خارج از مخزن است و وارد Git نشده است.
 
-(Farsi typos: "بدونា", "本项目", "م adapter kiss", "(textures", "استفاده", "proj". Fix.)
