@@ -8,3 +8,7 @@ build/*.log
 __pycache__/
 *.pyc
 .perm_probe.txt
+
+# Diagnostic captures with a lost WebGL context — kept locally, not published
+build/dbg-*.png
+build/test-low.png

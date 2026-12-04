@@ -1,0 +1,16 @@
+{
+  "note": "نمونهٔ تنظیمات محلی — فقط ساختار را نشان میدهد؛ بازی این فایل را نمیخواند.",
+  "storage_key": "shadowforge.save.v1",
+  "settings": {
+    "quality": "medium",
+    "music": 45,
+    "sfx": 75,
+    "shake": 100,
+    "sensitivity": 100,
+    "size": 100
+  },
+  "security": {
+    "secrets_in_repository": false,
+    "guidance": "هرگز Token، API key یا Credential وارد این مخزن نکنید؛ تنظیمات بازی کاملاً محلی و آفلاین است."
+  }
+}
