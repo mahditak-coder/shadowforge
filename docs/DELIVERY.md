@@ -88,4 +88,14 @@ REAL Chromium + CDP (`node build/run_qa.mjs`), خروجی: `build/qa-report.json
 
 ---
 
+## ۸٫ انتشار عمومی
+
+- **مخزن:** https://github.com/mahditak-coder/shadowforge — PUBLIC (تأیید با پاسخ API: `visibility: public`, `private: false` و کد ۲۰۰ صفحهٔ عمومی بدون ورود).
+- **شاخهٔ منتشرشده:** `game/shadowforge-v1` (همچنین default branch مخزن).
+- **انتشار:** https://github.com/mahditak-coder/shadowforge/releases/tag/v1.0.0 — عنوان `SHADOWFORGE 1.0.0`.
+- **APK Release asset:** https://github.com/mahditak-coder/shadowforge/releases/download/v1.0.0/app-release.apk
+  با `digest: sha256:ea9298b5e96c6609b480bee9ab16b0c85b16b870814891c7dba7c4d24a720c3f` (از پاسخ واقعی GitHub).
+- **تعداد فایلهای منتشرشده:** ۵۹ فایل (برابر با `git ls-files`)؛ شامل تمام مستندات، سورس، دارایی GLB و اسکریپتهای QA/ساخت.
+- **اسکن Secret:** هیچ فایل یا رشتهای حاوی Token/API key/Credential در درخت منتشرشده یافت نشد.
+
 **نتیجه:** بازی قابل اجرا، دارای مبارزهٔ واقعی و پیشرفت تدریجی، بستهبندی و امضاشده تحویل شد. تأیید بصری نهایی منوط به اجرا روی دستگاه واقعی است و صادقانه بهعنوان NOT TESTED ثبت گردیده است.
