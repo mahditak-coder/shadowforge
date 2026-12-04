@@ -1,0 +1,152 @@
+{
+  "started": "2026-12-04T17:23:44.181Z",
+  "checks": {
+    "boot": {
+      "ready": true,
+      "state": "menu",
+      "canvas": [
+        1280,
+        720
+      ],
+      "heroCount": 0,
+      "levelCount": 0
+    },
+    "glb": {
+      "status": "loaded",
+      "count": 0
+    },
+    "webgl": {
+      "version": null,
+      "renderer": null,
+      "lost": true,
+      "calls": 120,
+      "triangles": 9428,
+      "error": 37442
+    },
+    "levelStart": {
+      "state": "playing",
+      "zone": 0,
+      "wave": 1,
+      "enemies": 3,
+      "hp": 130,
+      "born": [
+        "skeleton",
+        "skeleton",
+        "darkArcher"
+      ],
+      "crystalGLB": "loaded",
+      "crystals": 2
+    },
+    "touch": {
+      "before": {
+        "x": 0,
+        "z": 6
+      },
+      "during": {
+        "x": 0.9061688897652336,
+        "z": 4.187662220469535,
+        "move": {
+          "x": 0.35355339059327384,
+          "y": -0.7071067811865475
+        }
+      },
+      "moved": true,
+      "joystick": true
+    },
+    "attack": {
+      "hpBefore": 128,
+      "hpAfter": 113,
+      "damaged": true
+    },
+    "combo": {
+      "combo": 1,
+      "killed": 1
+    },
+    "dodge": {
+      "ok": true,
+      "invuln": 0.34,
+      "dodgeTime": 0.24
+    },
+    "special": {
+      "ok": true,
+      "before": 0,
+      "after": 0
+    },
+    "ultimate": {
+      "ok": true,
+      "charge": 0
+    },
+    "waves": [
+      {
+        "wave": 2,
+        "boss": false,
+        "state": "playing"
+      },
+      {
+        "wave": 3,
+        "boss": false,
+        "state": "playing"
+      },
+      {
+        "wave": 4,
+        "boss": true,
+        "state": "playing"
+      }
+    ],
+    "bossPhases": {
+      "before": {
+        "name": "نگهبان ویرانهها",
+        "hp": 620,
+        "maxHp": 620,
+        "phase": 0
+      },
+      "after": {
+        "hp": 282,
+        "phase": 1,
+        "pattern": null
+      },
+      "changed": true
+    },
+    "victory": {
+      "state": "results",
+      "cleared": 1,
+      "souls": 284,
+      "stored": 1
+    },
+    "zone1": {
+      "zone": 1,
+      "enemies": 3,
+      "triangles": 9428,
+      "calls": 120
+    },
+    "zone2": {
+      "zone": 2,
+      "enemies": 3,
+      "triangles": 9428,
+      "calls": 120
+    },
+    "performance": {
+      "fps": 60.054242541303815,
+      "samples": [
+        59.916117436125106,
+        60.054242541303815
+      ],
+      "drawCalls": 120,
+      "triangles": 9428,
+      "textures": 1,
+      "geometries": 2
+    },
+    "quit": "menu"
+  },
+  "consoleErrors": [],
+  "screenshots": [
+    "qa-menu.png",
+    "qa-zone1.png",
+    "qa-boss.png",
+    "qa-result.png",
+    "qa-zone2.png",
+    "qa-zone3.png"
+  ],
+  "webglStatus": "BLOCKED: context lost in headless Chromium",
+  "ok": true
+}

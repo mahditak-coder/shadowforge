@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SHADOWFORGE — سرزمینهای آشوب</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d111c'/%3E%3Cpath d='M32 8 L48 24 L40 52 L24 52 L16 24 Z' fill='%23d9a441'/%3E%3Cpath d='M32 16 L42 26 L36 46 L28 46 L22 26 Z' fill='%23b43c46'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="fx-overlay" aria-hidden="true"></div>
+
+  <!-- بارگذاری -->
+  <section id="screen-loading" class="screen active">
+    <div class="sigil" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="brand-mark">SF</div>
+    <h1 class="game-title">SHADOWFORGE</h1>
+    <p class="title-sub">سرزمینهای آشوب</p>
+    <div class="load-track"><i id="load-bar"></i></div>
+    <p id="load-text" class="hint">در حال ساخت آهنگاه سایه…</p>
+  </section>
+
+  <!-- منوی اصلی -->
+  <section id="screen-menu" class="screen">
+    <div class="menu-wrap">
+      <div class="menu-brand">
+        <div class="brand-mark large">SF</div>
+        <h1 class="game-title">SHADOWFORGE</h1>
+        <p class="title-sub">سرزمینهای آشوب</p>
+        <p class="flavor">«آهنجاهی که در سایهها میسوزد، هرگز خاموش نمیشود.»</p>
+        <div class="version-tag">نسخهٔ ۱٫۰٫۰ — بیلد اندروید</div>
+      </div>
+      <div class="menu-actions">
+        <button id="menu-continue" class="btn btn-primary">ادامهٔ نبرد</button>
+        <button id="menu-new" class="btn">نبرد جدید</button>
+        <div class="row-btns">
+          <button id="menu-heroes" class="btn btn-icon">قهرمانان</button>
+          <button id="menu-levels" class="btn btn-icon">مراحل</button>
+          <button id="menu-shop" class="btn btn-icon">انبار</button>
+        </div>
+        <div class="row-btns">
+          <button id="menu-settings" class="btn btn-icon">تنظیمات</button>
+          <button id="menu-guide" class="btn btn-icon">راهنما</button>
+        </div>
+        <div class="menu-stats" id="menu-stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- انتخاب قهرمان -->
+  <section id="screen-heroes" class="screen">
+    <div class="panel wide">
+      <header class="panel-head"><h2>قهرمانان آهنگاه</h2><button class="icon-btn back" data-back="screen-menu">✕</button></header>
+      <div id="hero-grid" class="hero-grid"></div>
+      <div class="panel-actions"><button class="btn back" data-back="screen-menu">بازگشت</button></div>
+    </div>
+  </section>
+
+  <!-- انتخاب مرحله -->
+  <section id="screen-levels" class="screen">
+    <div class="panel wide">
+      <header class="panel-head"><h2>نقشهٔ سرزمینها</h2><button class="icon-btn back" data-back="screen-menu">✕</button></header>
+      <div id="level-grid" class="level-grid"></div>
+      <div class="panel-actions"><button class="btn back" data-back="screen-menu">بازگشت</button></div>
+    </div>
+  </section>
+
+  <!-- فروشگاه -->
+  <section id="screen-shop" class="screen">
+    <div class="panel wide">
+      <header class="panel-head"><h2>انبار آهنگر</h2><button class="icon-btn back" data-back="screen-menu">✕</button></header>
+      <p class="souls-line">روح\u200cهای گردآوری\u200cشده: <b id="shop-souls">۰</b></p>
+      <div id="shop-list" class="shop-list"></div>
+      <div class="panel-actions"><button class="btn back" data-back="screen-menu">بازگشت</button></div>
+    </div>
+  </section>
+
+  <!-- تنظیمات -->
+  <section id="screen-settings" class="screen">
+    <div class="panel wide">
+      <header class="panel-head"><h2>تنظیمات</h2><button class="icon-btn back" data-back="screen-menu">✕</button></header>
+      <div class="settings-grid">
+        <div class="settings-col">
+          <h3>تصویر و صدا</h3>
+          <label class="row"><span>کیفیت گرافیک</span><select id="set-quality"><option value="high">بالا</option><option value="medium">متوسط</option><option value="low">کم</option></select></label>
+          <label class="row"><span>موسیقی</span><input id="set-music" type="range" min="0" max="100"><b id="val-music"></b></label>
+          <label class="row"><span>جلوههای صوتی</span><input id="set-sfx" type="range" min="0" max="100"><b id="val-sfx"></b></label>
+          <label class="row"><span>لرزش صفحه</span><input id="set-shake" type="range" min="0" max="100"><b id="val-shake"></b></label>
+        </div>
+        <div class="settings-col">
+          <h3>کنترلها</h3>
+          <label class="row"><span>حساسیت جویاستیک</span><input id="set-sens" type="range" min="50" max="150"><b id="val-sens"></b></label>
+          <label class="row"><span>اندازهٔ دکمهها</span><input id="set-size" type="range" min="80" max="140"><b id="val-size"></b></label>
+          <p class="hint">جویاستیک چپ برای حرکت، دکمههای راست برای مبارزه.</p>
+        </div>
+      </div>
+      <div class="panel-actions">
+        <button id="btn-reset" class="btn btn-danger">پاک کردن پیشرفت</button>
+        <button class="btn back" data-back="screen-menu">بازگشت</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- راهنما -->
+  <section id="screen-guide" class="screen">
+    <div class="panel wide">
+      <header class="panel-head"><h2>راهنمای نبرد</h2><button class="icon-btn back" data-back="screen-menu">✕</button></header>
+      <div class="guide-grid">
+        <div><h3>حرکت</h3><p>جویاستیک سمت چپ. کیبورد: WASD یا جهت\u200cنما.</p></div>
+        <div><h3>حمله و کمبو</h3><p>دکمهٔ شمشیر یا Space. سه ضربهٔ پیاپی کمبوی کامل میسازد.</p></div>
+        <div><h3>جاخالی</h3><p>دکمهٔ K. هنگام جاخالی بیآسیب میشوید.</p></div>
+        <div><h3>قدرت ویژه</h3><p>دکمهٔ L. هر قهرمان قابلیت منحصر به فرد خود را دارد.</p></div>
+        <div><h3>اولتیمیت</h3><p>دکمهٔ U زمانی که نوار انرژی پر شد.</p></div>
+        <div><h3>باسها</h3><p>حلقهٔ قرمز روی زمین یعنی حملهٔ خطرناک در راه است؛ جاخالی بزنید.</p></div>
+      </div>
+      <div class="panel-actions"><button class="btn back" data-back="screen-menu">بازگشت</button></div>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left-info">
+        <div id="hud-zone" class="zone-name">ویرانههای نفرینشده</div>
+        <div id="hud-wave" class="wave-info">موج ۱ / ۳</div>
+      </div>
+      <div id="boss-wrap" class="boss-wrap hidden">
+        <div id="boss-name" class="boss-name">نگهبان ویرانهها</div>
+        <div class="boss-track"><i id="boss-bar"></i></div>
+        <div id="boss-phase" class="boss-phase">فاز ۱</div>
+      </div>
+      <div class="hud-right-info">
+        <div class="souls-badge">◈ <b id="hud-souls">۰</b></div>
+        <button id="btn-pause" class="icon-btn">Ⅱ</button>
+      </div>
+    </div>
+    <div class="hud-bottom-left">
+      <div class="portrait-ring"><span id="hud-hero-glyph">S</span></div>
+      <div class="bars">
+        <div class="bar hp"><i id="hp-bar"></i><span id="hp-text">۱۳۰ / ۱۳۰</span></div>
+        <div class="bar charge"><i id="charge-bar"></i><span>انرژی اولتیمیت</span></div>
+      </div>
+    </div>
+    <div id="joy-zone" class="joy-zone">
+      <div id="joy-base" class="joy-base"><div id="joy-knob" class="joy-knob"></div></div>
+    </div>
+    <div class="actions">
+      <button id="btn-ult" class="action-btn ult"><span class="glyph">✦</span><small>ULT</small><i class="cd"></i></button>
+      <button id="btn-special" class="action-btn sp"><span class="glyph">✧</span><small>SP</small><i class="cd"></i></button>
+      <button id="btn-dodge" class="action-btn dg"><span class="glyph">➤</span><small>DODGE</small><i class="cd"></i></button>
+      <button id="btn-attack" class="action-btn atk"><span class="glyph">⚔</span><small>ATTACK</small></button>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- توقف -->
+  <section id="screen-pause" class="screen overlay">
+    <div class="panel small">
+      <h2>نبرد متوقف شد</h2>
+      <button id="pause-resume" class="btn btn-primary">ادامه</button>
+      <button id="pause-restart" class="btn">شروع مجدد</button>
+      <button id="pause-menu" class="btn">بازگشت به منو</button>
+    </div>
+  </section>
+
+  <!-- نتیجه -->
+  <section id="screen-results" class="screen overlay">
+    <div class="panel result-panel">
+      <h2 id="result-title">پیروزی</h2>
+      <p id="result-sub" class="title-sub"></p>
+      <div id="result-stats" class="result-stats"></div>
+      <div class="panel-actions">
+        <button id="result-next" class="btn btn-primary">مرحلهٔ بعد</button>
+        <button id="result-retry" class="btn">تلاش مجدد</button>
+        <button id="result-menu" class="btn">منو</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

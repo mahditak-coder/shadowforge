@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+import * as THREE from '../vendor/three/three.module.js';
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+r.setSize(innerWidth,innerHeight,false);
+const s=new THREE.Scene();s.background=new THREE.Color(0x223344);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,100);cam.position.z=5;
+s.add(new THREE.HemisphereLight(0xffffff,0x444444,2));
+const m=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),new THREE.MeshStandardMaterial({color:0xff8844}));
+s.add(m);
+function loop(){requestAnimationFrame(loop);m.rotation.x+=.01;m.rotation.y+=.01;r.render(s,cam)}
+loop();window.__MIN__={r,s,cam,lost:()=>r.getContext().isContextLost()};
+</script></body></html>

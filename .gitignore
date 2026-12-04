@@ -1,0 +1,10 @@
+# Chromium / server runtime
+build/chrome-*/
+build/qa-profile-*/
+build/t2-*/
+build/flags-*/
+build/*.pid
+build/*.log
+__pycache__/
+*.pyc
+.perm_probe.txt
