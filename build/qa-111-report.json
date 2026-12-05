@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T01:41:30.012Z",
+  "started": "2026-12-05T02:58:21.116Z",
   "tests": [
     {
       "id": "modelStats",
@@ -27,7 +27,7 @@
       "id": "holdAttack",
       "method": "نگهداشتن انگشت روی دکمهٔ حمله به مدت ۱ ثانیه",
       "expected": ">=2 حمله",
-      "observed": 3,
+      "observed": 2,
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
     },
@@ -36,22 +36,22 @@
       "method": "لمس همزمان جویاستیک و حمله",
       "expected": "جابهجایی > 0.2 و اجرای حمله در همان بازه",
       "observed": {
-        "moved": 1.297,
+        "moved": 1.087,
         "attacksBefore": 3,
         "attacksAfter": 5,
-        "hpBefore": 57,
-        "hpAfter": 36,
-        "runDamageCumulative": 116,
-        "move": 0.7619049471218833,
-        "attackState": "attack2",
+        "hpBefore": 80,
+        "hpAfter": 52,
+        "runDamageCumulative": 78,
+        "move": 0.7619044811633396,
+        "attackState": "attack",
         "busy": true,
         "joyId": 6,
         "aim": {
-          "jx": 0.9103728512891149,
-          "jy": 0.41378892159617686,
-          "hp": 57,
-          "x": 0,
-          "z": 6
+          "jx": 0.6342644176213648,
+          "jy": -0.7731161934272434,
+          "hp": 80,
+          "x": -0.3548551186198293,
+          "z": 5.964990093662402
         }
       },
       "status": "PASS",
@@ -62,9 +62,9 @@
       "method": "لمس همزمان جویاستیک و جاخالی",
       "expected": "جابهجایی > 0.3 و مصونیت",
       "observed": {
-        "moved": 3.904,
-        "dodge": -0.009099999999627462,
-        "inv": 0.05780000000074513
+        "moved": 3.96,
+        "dodge": -0.009800000000745136,
+        "inv": 0.07329999999888245
       },
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
@@ -74,8 +74,8 @@
       "method": "لمس همزمان جویاستیک و پرش",
       "expected": "y>0 و حالت jump/fall",
       "observed": {
-        "y": 1.31588096000224,
-        "vy": 3.2563999999836097,
+        "y": 1.4401749999998694,
+        "vy": 3.252000000000002,
         "grounded": false,
         "state": "jump"
       },

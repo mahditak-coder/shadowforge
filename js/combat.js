@@ -28,7 +28,8 @@ export class Fighter {
     this.root = this.actor.root;
     this.root.scale.setScalar(this.actor.cfg.scale);
     game.scene.add(this.root);
-    this.x = 0; this.z = 6; this.y = 0;
+    /* فاصلهٔ اندازهگیری شده از کف: پاها ۰٫۱۱۵ واحد داخل کاشیها فرو میرفتند */
+    this.x = 0; this.z = 6; this.y = 0.12;
     this.radius = 0.42;
     this.vy = 0; this.grounded = true; this.jumpLock = 0; this.landTime = 0;
     this.facing = Math.PI;
@@ -100,8 +101,8 @@ export class Fighter {
     if (!this.grounded) {
       this.vy -= 22 * dt;
       this.y += this.vy * dt;
-      if (this.y <= 0) {
-        this.y = 0; this.vy = 0; this.grounded = true;
+      if (this.y <= 0.12) {
+        this.y = 0.12; this.vy = 0; this.grounded = true;
         this.onLand();
       }
     }

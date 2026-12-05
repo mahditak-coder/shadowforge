@@ -1,6 +1,6 @@
 /* SHADOWFORGE: Realms of Chaos — data layer.
    تمام اعداد و تعاریف در اینجا هستند تا balancing متمرکز بماند. */
-export const VERSION = '1.1.1';
+export const VERSION = '1.1.2';
 
 export const HEROES = [
   {

@@ -1,7 +1,7 @@
 {
   "ok": true,
   "engine": "web-view-apk",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "orientation": "landscape",
   "immersive": true,
   "stages": [
@@ -15,9 +15,9 @@
     }
   ],
   "build": {
-    "run_id": "eng-08db8993f4b8",
+    "run_id": "eng-1337aba13a6d",
     "git_sha": "374c2ef27f5bb559bf120e92c931843101bf9cd4",
-    "generated_at": "2026-12-05T05:12:51",
+    "generated_at": "2026-12-05T06:29:23",
     "ok": true,
     "project": "shadowforge APK",
     "source_project": "shadowforge",
@@ -26,28 +26,28 @@
     "package": "com.aifactory.test.shadowforge",
     "artifacts": {
       "apk": {
-        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/app-unsigned.apk",
+        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/app-unsigned.apk",
         "label": "APK بدون امضا",
-        "size": 2558773,
-        "sha256": "7a6eace29307add9c193b3f2f071401515423660e54c8c0c22e03caff3db3c0b"
+        "size": 2579780,
+        "sha256": "f6632e373ded04508b6b1cfd3c8fabe61236526a06a8068c2618717f457ccfaa"
       },
       "release.json": {
-        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/release.json",
+        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/release.json",
         "label": "release.json",
         "size": 856,
-        "sha256": "4610cb35b15b0811979b6ca60b3a9366bade48fb55625b947ab232074772e048"
+        "sha256": "1643f5f44650a6da9205ea8d9c0e467c68a64da6c511ae7f91233af3e38f9029"
       },
       "MANIFEST.sha256": {
-        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/MANIFEST.sha256",
+        "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/MANIFEST.sha256",
         "label": "MANIFEST.sha256",
         "size": 162,
-        "sha256": "c055fc601cfd5c7d61424591da859ddb964754d41d4998564c382d5a59a8a58a"
+        "sha256": "82f4c0895c71a9d8d08e85efdac26a38bc8cae98104d31f94e441d778a6fcf00"
       }
     },
     "steps": [],
     "prepared": {
       "source": "shadowforge",
-      "files": 38,
+      "files": 40,
       "package": "com.aifactory.test.shadowforge",
       "rel_paths": [
         ".gitignore",
@@ -60,8 +60,10 @@
         "docs/GDD.md",
         "docs/LEVELS.md",
         "docs/QA-1.1.0.md",
+        "docs/QA-1.1.1.md",
         "docs/QA-REPORT.md",
         "docs/RELEASE-1.1.0.md",
+        "docs/RELEASE-1.1.1.md",
         "docs/audit/character-detail.md",
         "docs/audit/combat-animation.md",
         "docs/audit/critical-review-111.md",
@@ -97,143 +99,143 @@
       "project": "shadowforge APK",
       "package": "com.aifactory.test.shadowforge",
       "kind": "apk",
-      "version_name": "1.1.1",
-      "version_code": 10101,
+      "version_name": "1.1.2",
+      "version_code": 10102,
       "sign_requested": false,
       "sign_verified": null,
       "artifacts": {
         "apk": {
-          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/app-unsigned.apk",
+          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/app-unsigned.apk",
           "label": "APK بدون امضا",
-          "size": 2558773,
-          "sha256": "7a6eace29307add9c193b3f2f071401515423660e54c8c0c22e03caff3db3c0b"
+          "size": 2579780,
+          "sha256": "f6632e373ded04508b6b1cfd3c8fabe61236526a06a8068c2618717f457ccfaa"
         },
         "release.json": {
-          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/release.json",
+          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/release.json",
           "label": "release.json",
           "size": 856,
-          "sha256": "4610cb35b15b0811979b6ca60b3a9366bade48fb55625b947ab232074772e048"
+          "sha256": "1643f5f44650a6da9205ea8d9c0e467c68a64da6c511ae7f91233af3e38f9029"
         },
         "MANIFEST.sha256": {
-          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/MANIFEST.sha256",
+          "path": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/MANIFEST.sha256",
           "label": "MANIFEST.sha256",
           "size": 162,
-          "sha256": "c055fc601cfd5c7d61424591da859ddb964754d41d4998564c382d5a59a8a58a"
+          "sha256": "82f4c0895c71a9d8d08e85efdac26a38bc8cae98104d31f94e441d778a6fcf00"
         }
       },
       "steps": [
         {
           "step": "prepare",
-          "message": "copied 38 web asset(s) into Android wrapper",
+          "message": "copied 40 web asset(s) into Android wrapper",
           "status": "ok",
-          "at": "2026-12-05T05:12:52"
+          "at": "2026-12-05T06:29:24"
         },
         {
           "step": "aapt2 compile res/values/strings.xml",
           "message": "ok",
           "status": "ok",
-          "at": "2026-12-05T05:12:52"
+          "at": "2026-12-05T06:29:24"
         },
         {
           "step": "aapt2 link",
           "message": "ok",
           "status": "ok",
-          "at": "2026-12-05T05:12:52"
+          "at": "2026-12-05T06:29:24"
         },
         {
           "step": "javac",
           "message": "ok",
           "status": "ok",
-          "at": "2026-12-05T05:12:55"
+          "at": "2026-12-05T06:29:26"
         },
         {
           "step": "d8",
           "message": "ok",
           "status": "ok",
-          "at": "2026-12-05T05:12:57"
+          "at": "2026-12-05T06:29:28"
         },
         {
           "step": "assets",
-          "message": "true packaged 38 asset file(s) — real APK content",
+          "message": "true packaged 40 asset file(s) — real APK content",
           "status": "ok",
-          "at": "2026-12-05T05:12:57"
+          "at": "2026-12-05T06:29:28"
         },
         {
           "step": "aapt2 dump badging",
           "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
           "status": "ok",
-          "at": "2026-12-05T05:12:57"
+          "at": "2026-12-05T06:29:28"
         },
         {
           "step": "پایان",
-          "message": "ساخت موفق در 5.7 ثانیه",
+          "message": "ساخت موفق در 4.6 ثانیه",
           "status": "ok",
-          "at": "2026-12-05T05:12:58"
+          "at": "2026-12-05T06:29:28"
         },
         {
           "step": "apksigner sign",
           "message": "ok",
           "status": "ok",
-          "at": "2026-12-05T05:12:59"
+          "at": "2026-12-05T06:29:30"
         },
         {
           "step": "apksigner verify",
           "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
           "status": "ok",
-          "at": "2026-12-05T05:13:00"
+          "at": "2026-12-05T06:29:30"
         },
         {
           "step": "aapt2 dump badging",
           "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
           "status": "ok",
-          "at": "2026-12-05T05:13:00"
+          "at": "2026-12-05T06:29:30"
         },
         {
           "step": "پایان امضا",
           "message": "APK امضا و بستهٔ تحویل AF-12 به‌روز شد",
           "status": "ok",
-          "at": "2026-12-05T05:13:00"
+          "at": "2026-12-05T06:29:30"
         },
         {
           "step": "apk",
-          "message": "signed APK 2b0726186c2488b5",
+          "message": "signed APK cb99cc7ba908f84b",
           "status": "ok",
-          "at": "2026-12-05T05:13:00"
+          "at": "2026-12-05T06:29:30"
         },
         {
           "step": "apksigner verify",
           "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
           "status": "ok",
-          "at": "2026-12-05T05:13:00"
+          "at": "2026-12-05T06:29:31"
         },
         {
           "step": "aapt2 dump badging",
           "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
           "status": "ok",
-          "at": "2026-12-05T05:13:00"
+          "at": "2026-12-05T06:29:31"
         },
         {
           "step": "runtime",
           "message": "device runtime NOT TESTED",
           "status": "not-tested",
-          "at": "2026-12-05T05:13:01"
+          "at": "2026-12-05T06:29:31"
         }
       ],
-      "duration_s": 5.7,
+      "duration_s": 4.6,
       "mode": "minimal",
-      "output_dir": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101"
+      "output_dir": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102"
     },
     "signed": true,
-    "apk": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/app-release.apk",
-    "sha256": "2b0726186c2488b5cfa81089e5f980236fc8f88d1a0a51541a678b243c190c61",
+    "apk": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/app-release.apk",
+    "sha256": "cb99cc7ba908f84bb1dd0e149c4858a4e43ae6fc4ac88abd1be1d3b48e576bd4",
     "badging": {
       "package": "com.aifactory.test.shadowforge",
-      "version_code": 10101,
-      "version_name": "1.1.1",
+      "version_code": 10102,
+      "version_name": "1.1.2",
       "target_sdk": 35
     },
-    "output_dir": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101",
-    "duration_s": 8.9
+    "output_dir": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102",
+    "duration_s": 6.8
   },
   "landscape": true,
   "verification": {
@@ -243,11 +245,11 @@
       "signed": true,
       "badging": {
         "package": "com.aifactory.test.shadowforge",
-        "version_code": 10101,
-        "version_name": "1.1.1",
+        "version_code": 10102,
+        "version_name": "1.1.2",
         "target_sdk": 35
       },
-      "apk_entries": 44,
+      "apk_entries": 46,
       "checked": [
         "classes.dex",
         "assets/index.html",
@@ -283,111 +285,111 @@
     },
     "reason": "no-adb-device-connected"
   },
-  "apk": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.1-vc10101/app-release.apk",
-  "sha256": "2b0726186c2488b5cfa81089e5f980236fc8f88d1a0a51541a678b243c190c61",
+  "apk": "/data/data/com.termux/files/home/AI-Factory/exports/android-builds/shadowforge APK/1.1.2-vc10102/app-release.apk",
+  "sha256": "cb99cc7ba908f84bb1dd0e149c4858a4e43ae6fc4ac88abd1be1d3b48e576bd4",
   "package": "com.aifactory.test.shadowforge",
   "badging": {
     "package": "com.aifactory.test.shadowforge",
-    "version_code": 10101,
-    "version_name": "1.1.1",
+    "version_code": 10102,
+    "version_name": "1.1.2",
     "target_sdk": 35
   },
   "steps": [
     {
       "step": "prepare",
-      "message": "copied 38 web asset(s) into Android wrapper",
+      "message": "copied 40 web asset(s) into Android wrapper",
       "status": "ok",
-      "at": "2026-12-05T05:12:52"
+      "at": "2026-12-05T06:29:24"
     },
     {
       "step": "aapt2 compile res/values/strings.xml",
       "message": "ok",
       "status": "ok",
-      "at": "2026-12-05T05:12:52"
+      "at": "2026-12-05T06:29:24"
     },
     {
       "step": "aapt2 link",
       "message": "ok",
       "status": "ok",
-      "at": "2026-12-05T05:12:52"
+      "at": "2026-12-05T06:29:24"
     },
     {
       "step": "javac",
       "message": "ok",
       "status": "ok",
-      "at": "2026-12-05T05:12:55"
+      "at": "2026-12-05T06:29:26"
     },
     {
       "step": "d8",
       "message": "ok",
       "status": "ok",
-      "at": "2026-12-05T05:12:57"
+      "at": "2026-12-05T06:29:28"
     },
     {
       "step": "assets",
-      "message": "true packaged 38 asset file(s) — real APK content",
+      "message": "true packaged 40 asset file(s) — real APK content",
       "status": "ok",
-      "at": "2026-12-05T05:12:57"
+      "at": "2026-12-05T06:29:28"
     },
     {
       "step": "aapt2 dump badging",
       "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
       "status": "ok",
-      "at": "2026-12-05T05:12:57"
+      "at": "2026-12-05T06:29:28"
     },
     {
       "step": "پایان",
-      "message": "ساخت موفق در 5.7 ثانیه",
+      "message": "ساخت موفق در 4.6 ثانیه",
       "status": "ok",
-      "at": "2026-12-05T05:12:58"
+      "at": "2026-12-05T06:29:28"
     },
     {
       "step": "apksigner sign",
       "message": "ok",
       "status": "ok",
-      "at": "2026-12-05T05:12:59"
+      "at": "2026-12-05T06:29:30"
     },
     {
       "step": "apksigner verify",
       "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
       "status": "ok",
-      "at": "2026-12-05T05:13:00"
+      "at": "2026-12-05T06:29:30"
     },
     {
       "step": "aapt2 dump badging",
       "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
       "status": "ok",
-      "at": "2026-12-05T05:13:00"
+      "at": "2026-12-05T06:29:30"
     },
     {
       "step": "پایان امضا",
       "message": "APK امضا و بستهٔ تحویل AF-12 به‌روز شد",
       "status": "ok",
-      "at": "2026-12-05T05:13:00"
+      "at": "2026-12-05T06:29:30"
     },
     {
       "step": "apk",
-      "message": "signed APK 2b0726186c2488b5",
+      "message": "signed APK cb99cc7ba908f84b",
       "status": "ok",
-      "at": "2026-12-05T05:13:00"
+      "at": "2026-12-05T06:29:30"
     },
     {
       "step": "apksigner verify",
       "message": "fies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v3.2 scheme (APK Signature Scheme v3.2): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\n",
       "status": "ok",
-      "at": "2026-12-05T05:13:00"
+      "at": "2026-12-05T06:29:31"
     },
     {
       "step": "aapt2 dump badging",
       "message": "plied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\n  uses-feature: name='android.hardware.screen.landscape'\n  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales: '--_--'\ndensities: '160'\n",
       "status": "ok",
-      "at": "2026-12-05T05:13:00"
+      "at": "2026-12-05T06:29:31"
     },
     {
       "step": "runtime",
       "message": "device runtime NOT TESTED",
       "status": "not-tested",
-      "at": "2026-12-05T05:13:01"
+      "at": "2026-12-05T06:29:31"
     }
   ]
 }

@@ -88,9 +88,9 @@ opts = {
     "product_type": "game3d-web",
     "package": "com.aifactory.test.shadowforge",
     "label": "SHADOWFORGE",
-    "version": "1.1.1",
+    "version": "1.1.2",
 }
-report = {"ok": False, "engine": eng.id, "version": "1.1.1",
+report = {"ok": False, "engine": eng.id, "version": "1.1.2",
           "orientation": "landscape", "immersive": False, "stages": []}
 try:
     av = eng.available()

@@ -1,0 +1,753 @@
+{
+  "1_model": {
+    "meshCount": 22,
+    "hasColor": 20,
+    "hasNormal": 22,
+    "badMat": 0,
+    "sample": [
+      {
+        "name": "head",
+        "geo": "BufferGeometry",
+        "verts": 144,
+        "colorAttr": true,
+        "normalAttr": true,
+        "material": "MeshStandardMaterial",
+        "vertexColors": true,
+        "transparent": false,
+        "opacity": 1,
+        "side": 0,
+        "blending": 1,
+        "depthTest": true,
+        "depthWrite": true,
+        "toneMapped": true,
+        "renderOrder": 0,
+        "layer": 1,
+        "visible": true,
+        "program": false
+      },
+      {
+        "name": "head",
+        "geo": "BufferGeometry",
+        "verts": 456,
+        "colorAttr": true,
+        "normalAttr": true,
+        "material": "MeshStandardMaterial",
+        "vertexColors": true,
+        "transparent": false,
+        "opacity": 1,
+        "side": 0,
+        "blending": 1,
+        "depthTest": true,
+        "depthWrite": true,
+        "toneMapped": true,
+        "renderOrder": 0,
+        "layer": 1,
+        "visible": true,
+        "program": false
+      },
+      {
+        "name": "foreL",
+        "geo": "BufferGeometry",
+        "verts": 72,
+        "colorAttr": true,
+        "normalAttr": true,
+        "material": "MeshStandardMaterial",
+        "vertexColors": true,
+        "transparent": false,
+        "opacity": 1,
+        "side": 0,
+        "blending": 1,
+        "depthTest": true,
+        "depthWrite": true,
+        "toneMapped": true,
+        "renderOrder": 0,
+        "layer": 1,
+        "visible": true,
+        "program": false
+      },
+      {
+        "name": "foreL",
+        "geo": "BufferGeometry",
+        "verts": 120,
+        "colorAttr": true,
+        "normalAttr": true,
+        "material": "MeshStandardMaterial",
+        "vertexColors": true,
+        "transparent": false,
+        "opacity": 1,
+        "side": 0,
+        "blending": 1,
+        "depthTest": true,
+        "depthWrite": true,
+        "toneMapped": true,
+        "renderOrder": 0,
+        "layer": 1,
+        "visible": true,
+        "program": false
+      }
+    ]
+  },
+  "2_hierarchy": [
+    {
+      "name": "char-knight",
+      "pos": [
+        0,
+        0,
+        6
+      ],
+      "world": [
+        0,
+        0,
+        6
+      ],
+      "quat": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "hips",
+      "pos": [
+        0,
+        0.764,
+        0
+      ],
+      "world": [
+        0,
+        0.856,
+        6
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "torso",
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "world": [
+        0,
+        0.991,
+        6
+      ],
+      "quat": [
+        0.002,
+        0.004,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "head",
+      "pos": [
+        0,
+        0.582,
+        0
+      ],
+      "world": [
+        0,
+        1.643,
+        5.997
+      ],
+      "quat": [
+        -0.004,
+        0.012,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "armL",
+      "pos": [
+        -0.336,
+        0.34,
+        0
+      ],
+      "world": [
+        0.376,
+        1.371,
+        5.996
+      ],
+      "quat": [
+        0.007,
+        0,
+        -0.05,
+        0.999
+      ]
+    },
+    {
+      "name": "foreL",
+      "pos": [
+        0,
+        -0.3,
+        0
+      ],
+      "world": [
+        0.41,
+        1.037,
+        6.002
+      ],
+      "quat": [
+        -0.095,
+        0,
+        0,
+        0.996
+      ]
+    },
+    {
+      "name": "armR",
+      "pos": [
+        0.336,
+        0.34,
+        0
+      ],
+      "world": [
+        -0.376,
+        1.371,
+        6.001
+      ],
+      "quat": [
+        -0.006,
+        0,
+        0.05,
+        0.999
+      ]
+    },
+    {
+      "name": "foreR",
+      "pos": [
+        0,
+        -0.3,
+        0
+      ],
+      "world": [
+        -0.41,
+        1.037,
+        5.999
+      ],
+      "quat": [
+        -0.085,
+        0,
+        0,
+        0.996
+      ]
+    },
+    {
+      "name": "weapon",
+      "pos": [
+        0,
+        -0.26,
+        0.04
+      ],
+      "world": [
+        -0.438,
+        0.76,
+        5.903
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "cape",
+      "pos": [
+        0,
+        0.3,
+        -0.17
+      ],
+      "world": [
+        0.001,
+        1.327,
+        6.189
+      ],
+      "quat": [
+        0.033,
+        0,
+        0.007,
+        0.999
+      ]
+    },
+    {
+      "name": "legL",
+      "pos": [
+        -0.15,
+        -0.04,
+        0
+      ],
+      "world": [
+        0.168,
+        0.811,
+        6
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "shinL",
+      "pos": [
+        0,
+        -0.3,
+        0
+      ],
+      "world": [
+        0.168,
+        0.475,
+        6
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "legR",
+      "pos": [
+        0.15,
+        -0.04,
+        0
+      ],
+      "world": [
+        -0.168,
+        0.811,
+        6
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "shinR",
+      "pos": [
+        0,
+        -0.3,
+        0
+      ],
+      "world": [
+        -0.168,
+        0.475,
+        6
+      ],
+      "quat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "3_transform": {
+    "rootPos": [
+      0,
+      0,
+      6
+    ],
+    "rootScale": [
+      1.12,
+      1.12,
+      1.12
+    ],
+    "rootQuat": [
+      0,
+      1,
+      0,
+      6.123233995736766e-17
+    ],
+    "rootVisible": true,
+    "matrixDet": 1.4049
+  },
+  "4_playerWorld": {
+    "x": 0,
+    "y": 0,
+    "z": 6,
+    "facing": 3.141592653589793,
+    "radius": 0.42
+  },
+  "5_camera": {
+    "pos": [
+      24.04,
+      26,
+      30.04
+    ],
+    "target": [
+      0,
+      0,
+      6
+    ],
+    "look": [
+      24.041630560342615,
+      26,
+      30.041630560342618
+    ],
+    "left": -18.19905213270142,
+    "right": 18.19905213270142,
+    "near": 0.1,
+    "far": 200
+  },
+  "6_frustum": {
+    "intersects": true,
+    "boxMin": [
+      -0.864,
+      -0.025,
+      5.578
+    ],
+    "boxMax": [
+      0.731,
+      2.258,
+      6.422
+    ],
+    "sphere": [
+      -0.07,
+      1.12,
+      6
+    ],
+    "radius": 1.45
+  },
+  "7_depth": {
+    "feetY": -0.025,
+    "groundTopApprox": 0.09,
+    "renderOrder": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "layers": [
+      1
+    ]
+  },
+  "8_materials": [
+    {
+      "name": "head",
+      "geo": "BufferGeometry",
+      "verts": 144,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    },
+    {
+      "name": "head",
+      "geo": "BufferGeometry",
+      "verts": 456,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    },
+    {
+      "name": "foreL",
+      "geo": "BufferGeometry",
+      "verts": 72,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    },
+    {
+      "name": "foreL",
+      "geo": "BufferGeometry",
+      "verts": 120,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    },
+    {
+      "name": "armL",
+      "geo": "BufferGeometry",
+      "verts": 72,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    },
+    {
+      "name": "armL",
+      "geo": "BufferGeometry",
+      "verts": 384,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    },
+    {
+      "name": "weapon",
+      "geo": "BufferGeometry",
+      "verts": 72,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    },
+    {
+      "name": "weapon",
+      "geo": "BufferGeometry",
+      "verts": 144,
+      "colorAttr": true,
+      "normalAttr": true,
+      "material": "MeshStandardMaterial",
+      "vertexColors": true,
+      "transparent": false,
+      "opacity": 1,
+      "side": 0,
+      "blending": 1,
+      "depthTest": true,
+      "depthWrite": true,
+      "toneMapped": true,
+      "renderOrder": 0,
+      "layer": 1,
+      "visible": true,
+      "program": false
+    }
+  ],
+  "9_lightFog": {
+    "lights": [
+      {
+        "type": "HemisphereLight",
+        "intensity": 0.85,
+        "pos": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "type": "DirectionalLight",
+        "intensity": 1.85,
+        "pos": [
+          -14,
+          24,
+          10
+        ]
+      },
+      {
+        "type": "DirectionalLight",
+        "intensity": 0.4,
+        "pos": [
+          12,
+          8,
+          -14
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          4.8,
+          2,
+          15.7
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          14.5,
+          2,
+          7.7
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          15.7,
+          2,
+          -4.8
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          7.7,
+          2,
+          -14.5
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          -4.8,
+          2,
+          -15.7
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          -14.5,
+          2,
+          -7.7
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          -15.7,
+          2,
+          4.8
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.2,
+        "pos": [
+          -7.7,
+          2,
+          14.5
+        ]
+      },
+      {
+        "type": "PointLight",
+        "intensity": 2.1887245123082395,
+        "pos": [
+          0,
+          2.2,
+          6
+        ]
+      }
+    ],
+    "fog": {
+      "near": 30,
+      "far": 88
+    },
+    "tone": 4,
+    "exposure": 1.2,
+    "shadow": true
+  },
+  "10_zfight": {
+    "feetY": -0.025,
+    "groundApprox": 0.09,
+    "gap": -0.115
+  },
+  "11_animation": {
+    "state": "idle",
+    "time": 0.1,
+    "armLquat": [
+      0.007,
+      0,
+      -0.05,
+      0.999
+    ]
+  },
+  "12_loop": {
+    "state": "playing",
+    "fps": 56.9,
+    "calls": 171,
+    "triangles": 11664,
+    "lost": false,
+    "lostNow": false
+  },
+  "13_assets": {
+    "glb": "loaded",
+    "crystals": 2
+  },
+  "14_wave": {
+    "wave": 1,
+    "enemies": 3,
+    "zone": 0
+  },
+  "15_renderPrograms": 12
+}

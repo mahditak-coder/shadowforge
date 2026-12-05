@@ -1,0 +1,153 @@
+{
+  "started": "2026-12-05T02:58:14.900Z",
+  "tests": [
+    {
+      "id": "isolatedSilhouette",
+      "expected": "پیکسل بدن > ۵۰۰ و تمام اجزا (سر، تنه، دو دست، پاها، سلاح) > ۰",
+      "observed": {
+        "ok": true,
+        "mode": "isolated-unlit",
+        "width": 640,
+        "height": 360,
+        "bodyPixels": 33770,
+        "bbox": [
+          234,
+          17,
+          407,
+          336
+        ],
+        "parts": {
+          "head": {
+            "triangles": 300,
+            "pixels": 7495
+          },
+          "torso": {
+            "triangles": 360,
+            "pixels": 13367
+          },
+          "armL": {
+            "triangles": 228,
+            "pixels": 4311
+          },
+          "armR": {
+            "triangles": 228,
+            "pixels": 4444
+          },
+          "legL": {
+            "triangles": 120,
+            "pixels": 6906
+          },
+          "legR": {
+            "triangles": 120,
+            "pixels": 6942
+          },
+          "weapon": {
+            "triangles": 132,
+            "pixels": 2879
+          },
+          "cape": {
+            "triangles": 48,
+            "pixels": 3332
+          }
+        }
+      },
+      "status": "PASS",
+      "evidence": "build/root-iso.png + build/qa-root-report.json"
+    },
+    {
+      "id": "sceneGeometry",
+      "expected": "پیکسل بدن > ۲۰۰ با رنگ متریال واقعی",
+      "observed": {
+        "ok": true,
+        "mode": "scene-colors",
+        "width": 640,
+        "height": 360,
+        "bodyPixels": 583,
+        "bbox": [
+          309,
+          141,
+          331,
+          179
+        ],
+        "parts": {
+          "head": {
+            "triangles": 300,
+            "pixels": 117
+          },
+          "torso": {
+            "triangles": 360,
+            "pixels": 234
+          },
+          "armL": {
+            "triangles": 228,
+            "pixels": 77
+          },
+          "armR": {
+            "triangles": 228,
+            "pixels": 74
+          },
+          "legL": {
+            "triangles": 120,
+            "pixels": 133
+          },
+          "legR": {
+            "triangles": 120,
+            "pixels": 131
+          },
+          "weapon": {
+            "triangles": 132,
+            "pixels": 52
+          },
+          "cape": {
+            "triangles": 48,
+            "pixels": 53
+          }
+        }
+      },
+      "status": "PASS",
+      "evidence": "build/root-scene-colors.png"
+    },
+    {
+      "id": "statesVisible",
+      "expected": "بدن در Idle/Walk/Attack/Dodge/Jump > ۲۰۰ پیکسل",
+      "observed": {
+        "idle": {
+          "pixels": 33834,
+          "parts": 8
+        },
+        "walk": {
+          "pixels": 33799,
+          "parts": 8
+        },
+        "attack": {
+          "pixels": 34035,
+          "parts": 8
+        },
+        "dodge": {
+          "pixels": 35593,
+          "parts": 8
+        },
+        "jump": {
+          "pixels": 31963,
+          "parts": 8
+        }
+      },
+      "status": "PASS",
+      "evidence": "build/root-*-state.png"
+    },
+    {
+      "id": "strictWebGLPixel",
+      "expected": "فقط با >۱۰۰ پیکسل بدن PASS؛ context lost => BLOCKED",
+      "observed": {
+        "ok": false,
+        "lost": true
+      },
+      "status": "BLOCKED",
+      "evidence": "build/qa-root-report.json"
+    }
+  ],
+  "summary": {
+    "PASS": 3,
+    "BLOCKED": 1
+  }
+}

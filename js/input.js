@@ -154,6 +154,8 @@ export class Input {
       else if (k === 'l') this.queue.push('special');
       else if (k === 'u') this.queue.push('ult');
       else if (k === 'p') this.game.togglePhotoMode();
+      else if (k === 'i') this.game.toggleIsolatedView();
+      else if (k === 's') this.game.captureScreenshot();
       else if (k === 'escape') this.game.togglePause();
       if (e.key.startsWith('Arrow')) e.preventDefault();
     });
