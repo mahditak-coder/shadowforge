@@ -1,0 +1,87 @@
+{
+  "state": "playing",
+  "player": {
+    "exists": true,
+    "visible": true,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "position": [
+      0,
+      0,
+      6
+    ],
+    "rotationY": 3.141592653589793,
+    "hp": 130,
+    "alive": true,
+    "children": 2,
+    "meshes": 13,
+    "visibleMeshes": 13,
+    "sprites": 3
+  },
+  "camera": {
+    "position": [
+      24.041630560342615,
+      26,
+      30.041630560342618
+    ],
+    "near": 0.1,
+    "far": 200,
+    "left": -21.232227488151658,
+    "right": 21.232227488151658,
+    "top": 10.5,
+    "bottom": -10.5,
+    "target": [
+      0,
+      0,
+      6
+    ],
+    "look": [
+      24.041630560342615,
+      26,
+      30.041630560342618
+    ]
+  },
+  "frustum": [
+    "-0.000",
+    "-0.000",
+    "-57.248",
+    "1.000",
+    "NaN",
+    "NaN"
+  ],
+  "projected": {
+    "ndc": [
+      -8.366323506996718e-17,
+      0.068087814255188,
+      -0.5782374785267466
+    ],
+    "onScreen": true
+  },
+  "fog": {
+    "near": 20,
+    "far": 62,
+    "color": "12141a"
+  },
+  "renderer": {
+    "calls": 169,
+    "triangles": 10738,
+    "lost": false,
+    "shadow": true,
+    "tone": 4,
+    "exposure": 1.2
+  },
+  "sceneChildren": [
+    "Points",
+    "Points",
+    "world",
+    "char-knight",
+    "char-skeleton",
+    "char-skeleton",
+    "char-darkArcher",
+    "Group",
+    "Group"
+  ]
+}

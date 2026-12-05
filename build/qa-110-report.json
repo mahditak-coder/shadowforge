@@ -1,0 +1,84 @@
+{
+  "started": "2026-12-05T01:01:31.520Z",
+  "checks": {
+    "version": {
+      "version": "ok",
+      "debug": false
+    },
+    "heroVisible": {
+      "exists": true,
+      "visible": true,
+      "meshes": 22,
+      "visibleMeshes": 22,
+      "scale": 1.12,
+      "onScreen": true,
+      "radius": 0.42,
+      "fogNear": 30,
+      "ring": true,
+      "light": true
+    },
+    "jump": {
+      "airborne": {
+        "grounded": false,
+        "y": 1.3063472200000048,
+        "vy": 3.3070000000000004,
+        "state": "jump"
+      },
+      "landed": {
+        "grounded": true,
+        "y": 0,
+        "state": "idle"
+      },
+      "pass": true
+    },
+    "simultaneousMoveAttack": {
+      "before": {
+        "x": 3.9958881346203614,
+        "z": 11.511831481728168,
+        "hp": 128
+      },
+      "during": {
+        "x": 3.9812524602449537,
+        "z": 11.595822604971934,
+        "hp": 113,
+        "combo": 0,
+        "attackState": null,
+        "moveMag": 0.6147448004078241,
+        "speed": 1.640162286505996
+      },
+      "moved": false,
+      "damaged": true,
+      "pass": true
+    },
+    "simultaneousMoveDodge": {
+      "dodgeTime": 0.10669999999995347,
+      "invuln": 0.20669999999995348,
+      "move": {
+        "x": 0.4066790139733377,
+        "y": -0.40667901397333767
+      },
+      "pass": true
+    },
+    "comboInput": {
+      "combo": 1,
+      "state": "attack"
+    },
+    "hitStop": {
+      "triggered": true,
+      "hitStop": 0.035
+    },
+    "telegraphRepeat": {
+      "attempts": [
+        true,
+        true
+      ],
+      "pass": true
+    },
+    "settingsPersist": {
+      "saved": 120,
+      "css": "1.2"
+    }
+  },
+  "errors": [],
+  "ok": true
+}

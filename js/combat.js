@@ -29,6 +29,8 @@ export class Fighter {
     this.root.scale.setScalar(this.actor.cfg.scale);
     game.scene.add(this.root);
     this.x = 0; this.z = 6; this.y = 0;
+    this.radius = 0.42;
+    this.vy = 0; this.grounded = true; this.jumpLock = 0; this.landTime = 0;
     this.facing = Math.PI;
     this.vx = 0; this.vz = 0;
     this.alive = true;
@@ -61,8 +63,27 @@ export class Fighter {
     this.armor = s.armor;
     this.crit = s.crit;
   }
-  get busy() { return this.attackState !== null || this.dodgeTime > 0 || this.actionLock > 0; }
+  /* حالتهای ناسازگار با یکدیگر قفل میشوند؛ حرکت در هوا آزاد میماند. */
+  get busy() { return this.attackState !== null || this.dodgeTime > 0 || this.actionLock > 0 || !this.grounded; }
   get ultimateReady() { return this.charge >= 100; }
+
+  jump() {
+    if (!this.alive || !this.grounded || this.jumpLock > 0 || this.attackState || this.dodgeTime > 0) return false;
+    this.grounded = false;
+    this.vy = 8.4;
+    this.attackState = null; this.combo = 0;
+    this.actor.sm.set('jump', true);
+    this.game.audio.play('jump');
+    this.game.vfx.burst(this.x, 0.15, this.z, 0xbfae93, 10, { speed: 2.2, life: 0.35, g: -3 });
+    return true;
+  }
+  onLand() {
+    this.landTime = 0.18;
+    this.actor.sm.set('land', true);
+    this.game.audio.play('land');
+    this.game.vfx.burst(this.x, 0.12, this.z, 0xbfae93, 8, { speed: 1.8, life: 0.3, g: -3 });
+    this.game.shake(0.08);
+  }
 
   update(dt, input) {
     if (!this.alive) { updateCharacter(this.actor, dt); return; }
@@ -70,7 +91,19 @@ export class Fighter {
     for (const k in this.cooldowns) this.cooldowns[k] = Math.max(0, this.cooldowns[k] - dt);
     this.invuln = Math.max(0, this.invuln - dt);
     this.actionLock = Math.max(0, this.actionLock - dt);
+    this.jumpLock = Math.max(0, this.jumpLock - dt);
+    this.landTime = Math.max(0, this.landTime - dt);
     this.hitFlash = Math.max(0, this.hitFlash - dt);
+
+    /* پرش واقعی: شتاب، اوج، فرود و برخورد با زمین */
+    if (!this.grounded) {
+      this.vy -= 22 * dt;
+      this.y += this.vy * dt;
+      if (this.y <= 0) {
+        this.y = 0; this.vy = 0; this.grounded = true;
+        this.onLand();
+      }
+    }
 
     let mx = input.move.x, mz = input.move.y;
     const mag = Math.hypot(mx, mz);
@@ -100,7 +133,7 @@ export class Fighter {
           this.actor.sm.set('idle', true);
         }
       }
-      const dampen = 1 - clamp(this.attackTime / dur, 0, 1) * 0.9;
+      const dampen = 1 - clamp(this.attackTime / dur, 0, 1) * 0.55;
       this.vx *= dampen; this.vz *= dampen;
     } else {
       const effSpeed = this.speed * (this.actor.effects.frozen > 0 ? 0.45 : 1);
@@ -132,7 +165,11 @@ export class Fighter {
     this.bar.visible = this.hp < this.maxHp;
 
     /* حالت انیمیشن */
-    if (!this.attackState && this.dodgeTime <= 0 && this.actionLock <= 0) {
+    if (!this.grounded) {
+      this.actor.sm.set(this.vy > 0.4 ? 'jump' : 'fall');
+    } else if (this.landTime > 0) {
+      this.actor.sm.set('land');
+    } else if (!this.attackState && this.dodgeTime <= 0 && this.actionLock <= 0) {
       const sp = Math.hypot(this.vx, this.vz);
       if (sp > this.speed * 0.75) this.actor.sm.set('run');
       else if (sp > 0.5) this.actor.sm.set('walk');
@@ -302,6 +339,7 @@ export class Fighter {
     this.game.vfx.sparks(this.x, 1.1, this.z, 0xff6666, this.facing + Math.PI, 8);
     this.game.audio.play('hurt');
     this.game.shake(0.25);
+    this.game.hitStop = Math.max(this.game.hitStop || 0, 0.05);
     if (source) {
       const a = angleTo(source.x, source.z, this.x, this.z);
       this.knockX = Math.sin(a) * knock; this.knockZ = Math.cos(a) * knock;
@@ -365,7 +403,7 @@ export class Enemy {
   }
   freeze(t) { this.actor.effects.frozen = Math.max(this.actor.effects.frozen, t); }
   burn(t) { this.actor.effects.burning = Math.max(this.actor.effects.burning, t); }
-  changeState(s) { this.state = s; this.stateTime = 0; this.attackDone = false; }
+  changeState(s) { this.state = s; this.stateTime = 0; this.attackDone = false; this.telegraph = null; }
 
   update(dt) {
     if (!this.alive) { updateCharacter(this.actor, dt); return; }
@@ -559,6 +597,7 @@ export class Enemy {
       this.game.vfx.damageNumber(this.x, 1.7 * (this.def.scale||1), this.z, dmg,
         dmg > this.dmg * 1.4, this.isBoss ? '#ffd76a' : null);
       this.game.vfx.sparks(this.x, 1.0, this.z, HIT_COLOR, angleTo(source?.x ?? this.x, source?.z ?? this.z, this.x, this.z), 10);
+      this.game.hitStop = Math.max(this.game.hitStop || 0, this.isBoss ? 0.02 : 0.035);
       if (source) {
         const a = angleTo(source.x, source.z, this.x, this.z);
         const resist = this.def.kind === 'heavy' || this.isBoss ? 0.35 : 1;

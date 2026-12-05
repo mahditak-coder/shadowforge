@@ -144,6 +144,7 @@ export class VFX {
     mesh.position.set(x, y, z);
     this.scene.add(mesh);
     this.rings.push({ mesh, life: 0, max: life, r: radius, grow });
+    return this.rings[this.rings.length - 1];
   }
   flash(x, y, z, color, radius = 1, life = 0.28) {
     const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8),

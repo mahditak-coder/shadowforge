@@ -147,6 +147,7 @@ body{touch-action:none;user-select:none;-webkit-user-select:none}
 .hud-left-info,.hud-right-info{display:flex;flex-direction:column;gap:.4vmin}
 .zone-name{font-size:2.1vmin;color:var(--gold2);font-weight:800;text-shadow:0 2px 6px #000}
 .wave-info{font-size:1.6vmin;color:#cfd6e0}
+.objective-info{font-size:1.45vmin;color:#e7c98d;background:rgba(10,13,22,.55);border-radius:.4vmin;padding:.2vmin .7vmin}
 .hud-right-info{flex-direction:row;align-items:center;gap:1.2vmin;pointer-events:auto}
 .souls-badge{background:rgba(12,16,26,.78);border:1px solid var(--line);border-radius:99px;padding:.7vmin 1.5vmin;
   font-size:1.9vmin;color:var(--gold2)}
@@ -165,16 +166,18 @@ body{touch-action:none;user-select:none;-webkit-user-select:none}
 .bar.hp i{background:linear-gradient(90deg,#3d8f55,#6ee39a)}
 .bar.charge i{background:linear-gradient(90deg,#6a3fb0,#c07aff)}
 .bar span{position:relative;z-index:2;font-size:1.35vmin;color:#fff;text-align:center;display:block;line-height:2vmin;text-shadow:0 1px 3px #000}
-.joy-zone{position:absolute;bottom:2vmin;left:3vmin;width:20vmin;height:20vmin;pointer-events:auto;touch-action:none;transform-origin:center}
+.joy-zone{position:absolute;bottom:2vmin;left:3vmin;width:23vmin;height:23vmin;pointer-events:auto;touch-action:none;
+  transform-origin:center;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ctrl-scale,1))}
 .joy-base{position:absolute;inset:14%;border-radius:50%;border:2px solid rgba(217,164,65,.5);
   background:radial-gradient(circle,rgba(40,50,70,.5),rgba(8,11,18,.35));box-shadow:inset 0 0 22px rgba(0,0,0,.6)}
 .joy-knob{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8d19a,#8a6528 60%,#3a2a14);
   border:1px solid var(--gold2);box-shadow:0 0 18px rgba(217,164,65,.4)}
-.actions{position:absolute;bottom:2.5vmin;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:1.4vmin;pointer-events:auto}
+.actions{position:absolute;bottom:2.5vmin;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:1.2vmin;pointer-events:auto}
 .action-btn{position:relative;width:8.4vmin;height:8.4vmin;border-radius:50%;border:2px solid var(--line);
   background:radial-gradient(circle at 40% 30%,rgba(60,72,96,.95),rgba(12,16,26,.96));
   color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1vmin;
-  cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);transition:.1s}
+  cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);transition:.1s;
+  transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ctrl-scale,1))}
 .action-btn .glyph{font-size:3vmin;line-height:1}
 .action-btn small{font-size:1.15vmin;letter-spacing:.08em;color:#b8c2d2}
 .action-btn.atk{width:10.6vmin;height:10.6vmin;border-color:var(--gold2);background:radial-gradient(circle at 40% 30%,#8a5d22,#3a2310);box-shadow:0 0 22px rgba(217,164,65,.3)}
@@ -182,11 +185,15 @@ body{touch-action:none;user-select:none;-webkit-user-select:none}
 .action-btn.sp{border-color:var(--ice)}
 .action-btn.ult{border-color:var(--shadow)}
 .action-btn.dg{border-color:#9fd6b0}
-.action-btn.pressed{transform:scale(.92);filter:brightness(1.4)}
+.action-btn.jp{border-color:#ffd27a}
+.action-btn.pressed{transform:translate(var(--dx,0px),var(--dy,0px)) scale(calc(var(--ctrl-scale,1) * .92));filter:brightness(1.4)}
 .action-btn.cooling{filter:grayscale(.7) brightness(.6)}
 .action-btn .cd{position:absolute;inset:0;border-radius:50%;background:rgba(4,6,12,.72);
   clip-path:inset(100% 0 0 0);pointer-events:none}
 .action-btn.ready{box-shadow:0 0 24px rgba(168,108,255,.65),inset 0 0 12px rgba(168,108,255,.35)}
+.debug-panel{position:absolute;top:12vmin;right:2vmin;max-width:52vmin;margin:0;padding:1.2vmin;
+  background:rgba(4,8,14,.9);border:1px solid var(--gold);color:#bfe8c0;font:1.4vmin/1.5 monospace;
+  white-space:pre-wrap;z-index:14;pointer-events:none}
 .toast{position:absolute;top:16vmin;left:50%;transform:translateX(-50%);background:rgba(12,16,26,.92);
   border:1px solid var(--gold);border-radius:.6vmin;padding:1vmin 2vmin;color:var(--gold2);font-size:2vmin;
   box-shadow:0 0 24px rgba(217,164,65,.3)}

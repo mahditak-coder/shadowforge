@@ -12,3 +12,4 @@ __pycache__/
 # Diagnostic captures with a lost WebGL context — kept locally, not published
 build/dbg-*.png
 build/test-low.png
+build/real-*.png

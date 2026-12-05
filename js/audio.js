@@ -56,6 +56,8 @@ export class AudioKit {
       case 'ice': this.tone(980, 0.42, 'sine', 0.16, -520); this.tone(1480, 0.3, 'triangle', 0.09, -600, 0.04); break;
       case 'arrow': this.noise(0.1, 0.22, 3200); this.tone(1100, 0.12, 'triangle', 0.1, -700); break;
       case 'dodge': this.noise(0.18, 0.16, 1800); this.tone(520, 0.16, 'sine', 0.09, 320); break;
+      case 'jump': this.tone(420, 0.22, 'triangle', 0.12, 380); this.noise(0.08, 0.1, 1400); break;
+      case 'land': this.tone(160, 0.16, 'sine', 0.16, -70); this.noise(0.12, 0.14, 500); break;
       case 'hurt': this.tone(180, 0.28, 'sawtooth', 0.22, -100); this.noise(0.16, 0.18, 500); break;
       case 'death': this.tone(320, 0.7, 'sawtooth', 0.24, -250); this.noise(0.5, 0.16, 400); break;
       case 'boss': this.tone(90, 1.4, 'sawtooth', 0.3, 60); this.tone(135, 1.2, 'square', 0.12, 30, 0.1); break;

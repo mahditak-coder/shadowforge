@@ -277,6 +277,92 @@ function buildBody(root, cfg) {
   if (cfg.features.aura) {
     addGlow(rig.hips, P.glow, 0, -0.5, 0, 1.5*s);
   }
+
+  /* ---- جزئیات اختصاصی شوالیهٔ معیار (Sword Knight) ---- */
+  if (cfg.features.knight) {
+    const GOLD = 0xf1c76b, STEEL = 0xdbe8f5, LEATHER = 0x5a3b28, BLUE = 0x2c4f8f;
+    const fh = new VoxelBatch(), ft = new VoxelBatch(), fa = new VoxelBatch();
+    const fl = new VoxelBatch(), fw = new VoxelBatch(), fg = new VoxelBatch();
+    /* چهره: ابرو، بینی، دهان، گونه و چشمان لایهدار */
+    add(fh, -0.105*s, 0.055*s, 0.17*s, 0.08*s, 0.022*s, 0.03*s, 0x2a2018);
+    add(fh,  0.105*s, 0.055*s, 0.17*s, 0.08*s, 0.022*s, 0.03*s, 0x2a2018);
+    add(fh, -0.10*s, 0.008*s, 0.174*s, 0.065*s, 0.045*s, 0.026*s, 0xf4f1e6);
+    add(fh,  0.10*s, 0.008*s, 0.174*s, 0.065*s, 0.045*s, 0.026*s, 0xf4f1e6);
+    add(fh, -0.10*s, 0.006*s, 0.19*s, 0.026*s, 0.036*s, 0.014*s, 0x1b2b3a);
+    add(fh,  0.10*s, 0.006*s, 0.19*s, 0.026*s, 0.036*s, 0.014*s, 0x1b2b3a);
+    add(fh, 0, -0.035*s, 0.185*s, 0.035*s, 0.07*s, 0.035*s, 0xc99d78);
+    add(fh, 0, -0.105*s, 0.175*s, 0.09*s, 0.018*s, 0.02*s, 0x5c3428);
+    /* مو و محافظ گونه */
+    for (let i = 0; i < 4; i++) {
+      add(fh, (-0.16 + i*0.105)*s, -0.13*s, -0.15*s, 0.09*s, 0.16*s, 0.07*s, 0x6b4a2c);
+      add(fh, (-0.16 + i*0.105)*s, 0.08*s, -0.17*s, 0.08*s, 0.20*s, 0.06*s, 0x6b4a2c);
+    }
+    add(fh, -0.17*s, -0.02*s, 0.10*s, 0.055*s, 0.20*s, 0.09*s, STEEL);
+    add(fh,  0.17*s, -0.02*s, 0.10*s, 0.055*s, 0.20*s, 0.09*s, STEEL);
+    add(fh, 0, 0.12*s, 0.18*s, 0.34*s, 0.05*s, 0.06*s, GOLD);
+    add(fg, 0, 0.25*s, 0.10*s, 0.05*s, 0.16*s, 0.03*s, 0xffb43a);
+    /* سینهساز لایهدار، کمربند و سگک */
+    add(ft, 0, 0.16*s, 0.205*s, 0.44*s, 0.20*s, 0.05*s, STEEL);
+    add(ft, 0, 0.04*s, 0.215*s, 0.36*s, 0.10*s, 0.05*s, 0xa8b9cd);
+    add(ft, 0, -0.06*s, 0.21*s, 0.30*s, 0.07*s, 0.05*s, 0x8fa2b8);
+    add(ft, 0, -0.13*s, 0, 0.52*s, 0.07*s, 0.38*s, LEATHER);
+    add(ft, 0, -0.13*s, 0.20*s, 0.12*s, 0.09*s, 0.04*s, GOLD);
+    for (let i = 0; i < 3; i++) add(ft, (-0.18 + i*0.18)*s, -0.13*s, 0.205*s, 0.04*s, 0.07*s, 0.03*s, GOLD);
+    /* یقه و زره شانه */
+    add(ft, 0, 0.36*s, 0, 0.30*s, 0.08*s, 0.26*s, STEEL);
+    for (const sx of [-0.27, 0.27]) {
+      add(ft, sx*s, 0.30*s, 0, 0.20*s, 0.10*s, 0.28*s, GOLD);
+      add(ft, sx*s, 0.36*s, 0, 0.16*s, 0.09*s, 0.24*s, STEEL);
+    }
+    /* غلاف شمشیر روی کمر */
+    add(ft, -0.28*s, -0.12*s, -0.12*s, 0.07*s, 0.55*s, 0.07*s, LEATHER, -0.3);
+    add(ft, -0.36*s, -0.38*s, -0.20*s, 0.10*s, 0.08*s, 0.10*s, GOLD);
+    /* بازوها: ساعدبند، میخها و دستکش انگشتدار */
+    for (const [b, sx] of [[fa,-1],[fa,1]]) {
+      add(fa, sx*0.01*s, -0.32*s, 0.03*s, 0.19*s, 0.20*s, 0.20*s, STEEL);
+      for (let i = 0; i < 3; i++) add(fa, sx*0.04*s, (-0.26 + i*0.06)*s, 0.14*s, 0.035*s, 0.035*s, 0.035*s, GOLD);
+      add(fa, 0, -0.45*s, 0.02*s, 0.17*s, 0.10*s, 0.17*s, LEATHER);
+      for (let i = 0; i < 3; i++) add(fa, (-0.06 + i*0.06)*s, -0.52*s, 0.06*s, 0.04*s, 0.08*s, 0.05*s, STEEL);
+    }
+    /* پاها: زانوبند، ساقپوش و چکمه */
+    for (const sx of [-0.15, 0.15]) {
+      add(fl, sx*s, -0.31*s, 0.05*s, 0.21*s, 0.12*s, 0.22*s, STEEL);
+      add(fl, sx*s, -0.44*s, 0.05*s, 0.19*s, 0.18*s, 0.21*s, 0x9fb2c8);
+      add(fl, sx*s, -0.57*s, 0.07*s, 0.21*s, 0.12*s, 0.30*s, LEATHER);
+      add(fl, sx*s, -0.62*s, 0.16*s, 0.20*s, 0.06*s, 0.10*s, STEEL);
+    }
+    /* شنل آبی با حاشیهٔ طلایی */
+    for (let i = 0; i < 5; i++) {
+      const w = (0.46 - i*0.035)*s;
+      add(cp, 0, -0.12*i*s, -0.02*i*s, w, 0.13*s, 0.07*s, i === 0 ? GOLD : BLUE);
+    }
+    add(cp, 0, -0.66*s, -0.10*s, 0.36*s, 0.12*s, 0.07*s, GOLD);
+    /* شمشیر: محافظ بالدار، شیار تیغه، دسته و کریستال قبضه */
+    add(fw, 0, 0.02*s, 0, 0.42*s, 0.07*s, 0.10*s, GOLD);
+    add(fw, -0.23*s, 0.02*s, 0, 0.10*s, 0.09*s, 0.08*s, STEEL);
+    add(fw,  0.23*s, 0.02*s, 0, 0.10*s, 0.09*s, 0.08*s, STEEL);
+    add(fw, 0, -0.30*s, 0.035*s, 0.018*s, 0.60*s, 0.012*s, 0x8fa5c0);
+    add(fw, 0, 0.14*s, 0, 0.09*s, 0.12*s, 0.09*s, LEATHER);
+    add(fw, 0, 0.23*s, 0, 0.11*s, 0.06*s, 0.11*s, GOLD);
+    add(fg, 0, 0.23*s, 0.06*s, 0.05*s, 0.05*s, 0.03*s, 0xff5e4a);
+    /* سپر: حاشیه، صفحه و نشان برجسته (لایهها همپوشانی ندارند) */
+    const sh = new VoxelBatch();
+    sh.add(0, 0, 0, 0.46*s, 0.54*s, 0.06*s, STEEL);
+    sh.add(0, 0, 0.035*s, 0.36*s, 0.44*s, 0.03*s, 0x3d5f9c);
+    sh.add(0, 0, 0.055*s, 0.07*s, 0.34*s, 0.02*s, GOLD);
+    sh.add(0, 0, 0.055*s, 0.30*s, 0.07*s, 0.02*s, GOLD);
+    sh.add(0, 0, 0.07*s, 0.10*s, 0.10*s, 0.02*s, 0xffc95e);
+    attachBatch(sh, rig.foreL, metalMat);
+    attachBatch(fh, rig.head, solidMat);
+    attachBatch(ft, rig.torso, solidMat);
+    attachBatch(fa, rig.armL, metalMat);
+    attachBatch(fa, rig.armR, metalMat);
+    attachBatch(fl, rig.legL, solidMat);
+    attachBatch(fl, rig.legR, solidMat);
+    attachBatch(fw, rig.weapon, metalMat);
+    attachBatch(fg, rig.weapon, glowMat);
+    addGlow(rig.head, 0xffc66a, 0, 0.27*s, 0.1*s, 0.09*s);
+  }
   return rig;
 }
 
@@ -390,6 +476,36 @@ function buildClips(cfg) {
       return { hips: Q(-1.3*k, 0, 0.2*k), torso: Q(-0.5*k, 0, 0), head: Q(0.5*k, 0, 0),
         armL: Q(1.2*k, 0, -0.5), armR: Q(1.2*k, 0, 0.5), legL: Q(-0.6*k, 0, 0), legR: Q(-0.4*k, 0, 0), cape: Q(0.6*k, 0, 0) };
     }, false),
+    jump: makeClip('jump', 0.34, u => {
+      const k = u;
+      return { hips: Q(-0.22*k, 0, 0), torso: Q(-0.16*k, 0, 0), head: Q(0.12*k, 0, 0),
+        armL: Q(-1.35*k, 0, -0.25), armR: Q(-1.35*k, 0, 0.25),
+        foreL: Q(-0.5*k, 0, 0), foreR: Q(-0.5*k, 0, 0),
+        legL: Q(0.75*k, 0, 0), legR: Q(-0.35*k, 0, 0),
+        shinL: Q(-0.9*k, 0, 0), shinR: Q(-0.30*k, 0, 0), cape: Q(0.5*k, 0, 0) };
+    }, false),
+    fall: makeClip('fall', 0.4, u => {
+      const k = u;
+      return { hips: Q(0.08*k, 0, 0), torso: Q(0.20*k, 0, 0), head: Q(-0.10*k, 0, 0),
+        armL: Q(-2.0 + 0.5*k, 0, -0.55), armR: Q(-2.0 + 0.5*k, 0, 0.55),
+        foreL: Q(-0.35, 0, 0), foreR: Q(-0.35, 0, 0),
+        legL: Q(-0.45*k, 0, 0), legR: Q(0.35*k, 0, 0),
+        shinL: Q(0.55*k, 0, 0), shinR: Q(0.35*k, 0, 0), cape: Q(0.65, 0, 0) };
+    }, true),
+    land: makeClip('land', 0.26, u => {
+      const k = 1 - u;
+      return { hips: Q(-0.6*k, 0, 0), torso: Q(-0.4*k, 0, 0), head: Q(0.25*k, 0, 0),
+        armL: Q(-0.9*k, 0, -0.5), armR: Q(-0.9*k, 0, 0.5),
+        legL: Q(0.9*k, 0, 0), legR: Q(0.9*k, 0, 0),
+        shinL: Q(-1.1*k, 0, 0), shinR: Q(-1.1*k, 0, 0), cape: Q(0.45*k, 0, 0) };
+    }, false),
+    victory: makeClip('victory', 1.4, u => {
+      const k = Math.sin(u * Math.PI);
+      return { torso: Q(-0.12*k, 0.25*k, 0), head: Q(-0.18*k, -0.2*k, 0),
+        armR: Q(-2.6*k, 0, 0.25), foreR: Q(-0.3*k, 0, 0),
+        armL: Q(0.4*k, 0, -0.3), legL: Q(0.15*k, 0, 0), legR: Q(-0.15*k, 0, 0),
+        cape: Q(0.25*k, 0, 0.15*k) };
+    }, false),
     cast: makeClip('cast', 0.7, u => {
       const k = Math.sin(u * Math.PI);
       return { torso: Q(-0.15*k, 0, 0), head: Q(-0.2*k, 0, 0),
@@ -412,7 +528,7 @@ export class CharacterStateMachine {
     this.time = 0;
     const a = this.actor.actions[name];
     if (a) {
-      const looping = name === 'idle' || name === 'walk' || name === 'run';
+      const looping = name === 'idle' || name === 'walk' || name === 'run' || name === 'fall';
       a.reset();
       a.setLoop(looping ? THREE.LoopRepeat : THREE.LoopOnce, looping ? Infinity : 1);
       a.clampWhenFinished = !looping;
@@ -429,7 +545,7 @@ export class CharacterStateMachine {
   update(dt) {
     this.time += dt;
     const a = this.actor.actions[this.current];
-    if (a && this.current !== 'idle' && this.current !== 'walk' && this.current !== 'run' && this.time >= (a._dur || 0.5)) {
+    if (a && !['idle','walk','run','fall'].includes(this.current) && this.time >= (a._dur || 0.5)) {
       if (this.onEvent) this.onEvent('finished', this.current);
       return true;
     }
@@ -451,7 +567,7 @@ export function makeCharacter(id, opts = {}) {
     bone: 0xd8d2be,
     skin: opts.skin ?? (isHero ? 0xd7b491 : 0x9a9184),
     helm: opts.helm ?? (isHero ? src.color : new THREE.Color(src.color).multiplyScalar(0.8).getHex()),
-    cloth: opts.cloth ?? src.accent ?? 0x884422,
+    cloth: opts.cloth ?? (id === 'knight' ? 0x2c4f8f : src.accent ?? 0x884422),
     accent: opts.accent ?? src.accent ?? 0xffaa55,
     glow: opts.glow ?? src.glow ?? src.accent ?? 0xffaa55
   };
@@ -460,6 +576,7 @@ export function makeCharacter(id, opts = {}) {
     ribs: id === 'skeleton',
     horn: id === 'brute' || id === 'inferno' || id === 'warden',
     crest: id === 'knight' || id === 'warden',
+    knight: id === 'knight',
     hood: id === 'darkArcher' || id === 'darkMage' || id === 'ranger' || id === 'assassin',
     mask: id === 'assassin' || id === 'wraith',
     pauldrons: id === 'knight' || id === 'armored' || id === 'frost' || !!boss,

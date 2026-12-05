@@ -1,12 +1,12 @@
 /* SHADOWFORGE: Realms of Chaos — data layer.
    تمام اعداد و تعاریف در اینجا هستند تا balancing متمرکز بماند. */
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 export const HEROES = [
   {
     id: 'knight', name: 'شوالیه شمشیر', latin: 'SWORD KNIGHT', role: 'متعادل / کمبو',
     desc: 'شمشیرزنی با زره فولادین؛ حملات سریع، کمبوی سهمرحلهای و ضربهٔ چرخشی.',
-    color: 0x8fa7c4, accent: 0xffcf6b, glow: 0xffa93a, weapon: 'sword',
+    color: 0x8fa7c4, accent: 0xffcf6b, glow: 0xffa93a, weapon: 'sword', scale: 1.12,
     stats: { hp: 130, dmg: 15, speed: 5.2, rate: 0.36, range: 2.35, armor: 0.12, crit: 0.08 },
     special: { name: 'طوفان شمشیر', cd: 7, kind: 'whirl', cost: 0 },
     ultimate: { name: 'دادگاه سوزان', cost: 100, kind: 'infernoSlash' },

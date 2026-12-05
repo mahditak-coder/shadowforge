@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-04T17:23:44.181Z",
+  "started": "2026-12-05T01:01:04.052Z",
   "checks": {
     "boot": {
       "ready": true,
@@ -19,8 +19,8 @@
       "version": null,
       "renderer": null,
       "lost": true,
-      "calls": 120,
-      "triangles": 9428,
+      "calls": 123,
+      "triangles": 9308,
       "error": 37442
     },
     "levelStart": {
@@ -43,11 +43,11 @@
         "z": 6
       },
       "during": {
-        "x": 0.9061688897652336,
-        "z": 4.187662220469535,
+        "x": 0.7822704661082182,
+        "z": 4.435459067783563,
         "move": {
-          "x": 0.35355339059327384,
-          "y": -0.7071067811865475
+          "x": 0.30500926048000326,
+          "y": -0.6100185209600064
         }
       },
       "moved": true,
@@ -60,7 +60,7 @@
     },
     "combo": {
       "combo": 1,
-      "killed": 1
+      "killed": 2
     },
     "dodge": {
       "ok": true,
@@ -74,7 +74,7 @@
     },
     "ultimate": {
       "ok": true,
-      "charge": 0
+      "charge": 2.4
     },
     "waves": [
       {
@@ -116,23 +116,23 @@
     "zone1": {
       "zone": 1,
       "enemies": 3,
-      "triangles": 9428,
-      "calls": 120
+      "triangles": 9308,
+      "calls": 123
     },
     "zone2": {
       "zone": 2,
       "enemies": 3,
-      "triangles": 9428,
-      "calls": 120
+      "triangles": 9308,
+      "calls": 123
     },
     "performance": {
-      "fps": 60.054242541303815,
+      "fps": 58.00464037123491,
       "samples": [
-        59.916117436125106,
-        60.054242541303815
+        59.99612928196016,
+        58.00464037123491
       ],
-      "drawCalls": 120,
-      "triangles": 9428,
+      "drawCalls": 123,
+      "triangles": 9308,
       "textures": 1,
       "geometries": 2
     },

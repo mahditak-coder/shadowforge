@@ -48,6 +48,9 @@ export class UI {
     bindRange('set-shake','val-shake','shake', v => g.shakeScale = v/100);
     bindRange('set-sens','val-sens','sensitivity', v => g.input.sensitivity = v/100);
     bindRange('set-size','val-size','size', v => g.input.setSize(v));
+    bindRange('set-offset-x','val-offset-x','offsetX', v => this.applyOffsets());
+    bindRange('set-offset-y','val-offset-y','offsetY', v => this.applyOffsets());
+    bindRange('set-joy-x','val-joy-x','joyX', v => this.applyOffsets());
     $('set-quality').onchange = e => { save.set('settings.quality', e.target.value); g.applyQuality(e.target.value); };
   }
   show(id) {
@@ -72,18 +75,27 @@ export class UI {
       `مراحل پاکشده: <b>${fa(d.levelsCleared)} / ۳</b> &nbsp;•&nbsp; دشمنان کشتهشده: <b>${fa(d.stats.kills)}</b>`;
     $('menu-continue').textContent = d.levelsCleared > 0 ? 'ادامهٔ نبرد' : 'آغاز نبرد';
   }
+  applyOffsets() {
+    const s = save.data.settings;
+    const offsets = {};
+    for (const id of ['btn-attack','btn-dodge','btn-jump','btn-special','btn-ult'])
+      offsets[id] = { x: s.offsetX, y: s.offsetY };
+    offsets['joy-zone'] = { x: s.joyX, y: s.joyY };
+    this.game.input.applyLayout({ ...s, offsets });
+  }
   refreshSettings() {
     const s = save.data.settings;
     $('set-quality').value = s.quality;
     for (const [id, key] of [['set-music','music'],['set-sfx','sfx'],['set-shake','shake'],
-      ['set-sens','sensitivity'],['set-size','size']]) {
-      $(id).value = s[key];
-      $('val-' + id.slice(4)).textContent = fa(s[key]);
+      ['set-sens','sensitivity'],['set-size','size'],['set-offset-x','offsetX'],
+      ['set-offset-y','offsetY'],['set-joy-x','joyX']]) {
+      if ($(id)) $(id).value = s[key];
+      if ($('val-' + id.slice(4))) $('val-' + id.slice(4)).textContent = fa(s[key]);
     }
     this.game.audio.setVolumes(s.music, s.sfx);
-    this.game.input.setSize(s.size);
     this.game.input.sensitivity = s.sensitivity/100;
     this.game.shakeScale = s.shake/100;
+    this.applyOffsets();
   }
   buildHeroGrid() {
     const grid = $('hero-grid');
@@ -171,6 +183,9 @@ export class UI {
     $('hud-souls').textContent = fa(save.data.souls);
     $('hud-zone').textContent = ZONES[g.zoneIndex].name;
     $('hud-wave').textContent = 'موج ' + fa(g.wave + 1) + ' / ' + fa(ZONES[g.zoneIndex].waves.length + 1);
+    const bossAlive = g.enemies.some(e => e.isBoss && e.alive);
+    $('hud-objective').textContent = bossAlive ? 'هدف: شکست باس' :
+      (g.enemies.some(e => e.alive) ? 'هدف: نابودی دشمنان' : 'هدف: آمادهٔ موج بعدی');
     $('hud-hero-glyph').textContent = p.def.latin[0];
     const boss = g.enemies.find(e => e.isBoss && e.alive);
     const wrap = $('boss-wrap');

@@ -35,7 +35,7 @@ export class World {
     const z = this.zone = ZONES[index];
     const rng = makeRNG(9137 + index * 7919);
     this.scene.background = new THREE.Color(z.sky);
-    this.scene.fog = quality.fog ? new THREE.Fog(z.fog, 20, 62) : null;
+    this.scene.fog = quality.fog ? new THREE.Fog(z.fog, 30, 88) : null;
 
     /* نورها */
     const hemi = new THREE.HemisphereLight(z.key, z.ground, 0.85);
@@ -199,6 +199,37 @@ export class World {
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), stone);
     head.position.set(-9.5, 2.7, 8); this.group.add(head);
     this.colliders.push({ x: -9, z: 8, r: 0.9 });
+
+    /* ارتقای Vertical Slice: طاق شکسته، پلکان، پرچم، سنگهای رونیدار و درخت خشک */
+    const rune = new THREE.MeshBasicMaterial({ color: 0xffc76b, transparent: true, opacity: 0.85,
+      blending: THREE.AdditiveBlending, toneMapped: false });
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * TAU + 0.5, r = this.half - 6.5;
+      const x = Math.sin(a)*r, z = Math.cos(a)*r;
+      const step = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.22, 1.0), stone);
+      step.position.set(x, 0.11, z); step.rotation.y = -a;
+      step.receiveShadow = q.shadows; this.group.add(step);
+      const glyph = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), rune);
+      glyph.rotation.x = -Math.PI/2; glyph.position.set(x, 0.23, z);
+      this.group.add(glyph);
+    }
+    for (const [x, z] of [[-11,-11], [12,10], [10,-12]]) {
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 2.6, 6),
+        new THREE.MeshStandardMaterial({ color: 0x3a2d24, roughness: 1, flatShading: true }));
+      trunk.position.set(x, 1.3, z); trunk.rotation.z = 0.12;
+      trunk.castShadow = q.shadows; this.group.add(trunk);
+      for (let k = 0; k < 3; k++) {
+        const br = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.1, 0.1), trunk.material);
+        br.position.set(x + (k-1)*0.2, 2.0 + k*0.25, z);
+        br.rotation.z = 0.5 - k*0.5; br.rotation.y = k;
+        this.group.add(br);
+      }
+    }
+    const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.2),
+      new THREE.MeshStandardMaterial({ color: 0x6b2f36, roughness: 0.95, side: THREE.DoubleSide }));
+    banner.position.set(0, 2.4, -this.half + 3.1);
+    banner.rotation.y = Math.PI;
+    this.group.add(banner);
   }
   decorateInferno(rng, q) {
     const lavaMat = new THREE.MeshBasicMaterial({ color: 0xff5a12, transparent: true, opacity: 0.85, toneMapped: false });

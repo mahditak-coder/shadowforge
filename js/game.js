@@ -58,6 +58,8 @@ export class Game {
     this.runKills = 0;
     this.runDamage = 0;
     this.time = 0;
+    this.hitStop = 0;
+    this.debug = new URLSearchParams(location.search).has('debug');
     this.last = performance.now();
     this.fps = 0; this._fpsAcc = 0; this._fpsFrames = 0;
     this.shakeScale = save.data.settings.shake / 100;
@@ -86,7 +88,7 @@ export class Game {
   resize() {
     const w = window.innerWidth, h = window.innerHeight;
     this.renderer.setSize(w, h, false);
-    const view = 21;
+    const view = 18;
     const aspect = w / Math.max(h, 1);
     this.camera.left = -view * aspect / 2;
     this.camera.right = view * aspect / 2;
@@ -127,6 +129,7 @@ export class Game {
     this.world.build(this.zoneIndex, this.quality);
     const heroId = save.data.hero in Object.fromEntries(['knight','mage','ranger','frost','assassin'].map(x => [x,1])) ? save.data.hero : 'knight';
     this.player = new Fighter(this, heroId);
+    this.setupPlayerVisibility();
     this.input.clear();
     this.input.enabled = true;
     this.state = 'playing';
@@ -136,6 +139,20 @@ export class Game {
     this.placeCrystals();
     this.ui.toast(ZONES[this.zoneIndex].name);
     this.updateCamera(0, true);
+  }
+  /* قهرمان همیشه قابل تشخیص باشد: حلقهٔ زمینی + نور همراه + پالت کریستالی */
+  setupPlayerVisibility() {
+    if (!this.playerRing) {
+      this.playerRing = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.68, 40),
+        new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.85,
+          side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      this.playerRing.rotation.x = -Math.PI / 2;
+      this.scene.add(this.playerRing);
+      this.playerLight = new THREE.PointLight(0xffd9a0, 2.4, 7, 2);
+      this.scene.add(this.playerLight);
+    }
+    this.playerRing.visible = true;
+    this.playerLight.visible = true;
   }
   placeCrystals() {
     for (const c of this.crystals) this.scene.remove(c);
@@ -329,7 +346,10 @@ export class Game {
     this.state = 'results';
     this.input.enabled = false;
     this.audio.stopMusic();
-    if (win) save.clearLevel(this.zoneIndex);
+    if (win) {
+      save.clearLevel(this.zoneIndex);
+      this.player?.actor.sm.set('victory', true);
+    }
     this.ui.showResults(win, { kills: this.runKills, souls: this.runSouls,
       damage: this.runDamage, wave: this.wave, zone: this.zoneIndex });
     this.ui.refreshMenu();
@@ -364,6 +384,10 @@ export class Game {
     let dt = (now - this.last) / 1000;
     this.last = now;
     dt = Math.min(dt, 0.05);
+    if (this.hitStop > 0 && this.state === 'playing') {
+      this.hitStop = Math.max(0, this.hitStop - dt);
+      dt *= 0.18;
+    }
     this.time += dt;
     this._fpsAcc += dt; this._fpsFrames++;
     if (this._fpsAcc >= 0.5) { this.fps = this._fpsFrames / this._fpsAcc; this._fpsAcc = 0; this._fpsFrames = 0; }
@@ -373,6 +397,7 @@ export class Game {
       for (const a of this.input.take()) {
         if (a === 'attack') this.player?.attack();
         else if (a === 'dodge') this.player?.dodge(this.input);
+        else if (a === 'jump') this.player?.jump();
         else if (a === 'special') this.player?.special();
         else if (a === 'ult') this.player?.ultimate();
       }
@@ -404,6 +429,15 @@ export class Game {
       /* انیمیشنها متوقف میشوند */
     }
     this.world.update(dt);
+    if (this.player && this.playerRing) {
+      this.playerRing.position.set(this.player.x, 0.045, this.player.z);
+      this.playerRing.rotation.z += dt * 0.6;
+      this.playerRing.material.opacity = 0.55 + Math.sin(this.time * 4) * 0.18;
+      this.playerRing.scale.setScalar(this.player.grounded ? 1 : 1.25);
+      this.playerLight.position.set(this.player.x, 2.2 + this.player.y, this.player.z);
+      this.playerLight.intensity = 2.2 + Math.sin(this.time * 3) * 0.2;
+    }
+    if (this.debug) this.updateDebugPanel();
     for (let i = 0; i < this.crystals.length; i++) {
       this.crystals[i].rotation.y += dt * 0.6;
       this.crystals[i].position.y = 1.05 + Math.sin(this.time * 2 + i) * 0.09;
@@ -411,6 +445,27 @@ export class Game {
     this.vfx.update(dt, this.camera, window.innerWidth, window.innerHeight);
     this.updateCamera(dt);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  updateDebugPanel() {
+    const el = document.getElementById('debug-panel');
+    if (!el || !this.player) return;
+    el.classList.remove('hidden');
+    const p = this.player, c = this.camera;
+    const v = new THREE.Vector3(p.x, p.y + 0.9, p.z).project(c);
+    let meshes = 0, visible = 0;
+    p.root.traverse(o => { if (o.isMesh) { meshes++; if (o.visible && o.material.visible) visible++; } });
+    el.textContent = [
+      'DEBUG — SHADOWFORGE 1.1.0',
+      `state=${this.state} fps=${this.fps.toFixed(1)} hitStop=${this.hitStop.toFixed(2)}`,
+      `hero=${p.id} pos=(${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)})`,
+      `rotY=${p.facing.toFixed(2)} scale=${p.root.scale.x.toFixed(2)} grounded=${p.grounded}`,
+      `visible=${p.root.visible} meshes=${meshes}/${visible}`,
+      `camera=(${c.position.x.toFixed(1)},${c.position.y.toFixed(1)},${c.position.z.toFixed(1)})`,
+      `NDC=(${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}) onScreen=${Math.abs(v.x)<1&&Math.abs(v.y)<1&&v.z>-1&&v.z<1}`,
+      `enemies=${this.enemies.length} render.lost=${this.renderer.getContext().isContextLost()}`,
+      `controls: size=${this.input.size.toFixed(2)} offset=${JSON.stringify(this.input.offsets)}`
+    ].join('\n');
   }
 
   bindDebug() {
@@ -430,6 +485,9 @@ export class Game {
       get save() { return save.data; },
       get crystalGLBStatus() { return g.crystalGLBStatus; },
       get crystalCount() { return g.crystals.length; },
+      get hitStop() { return g.hitStop; },
+      get debug() { return g.debug; },
+      jump: () => g.player?.jump(),
       startLevel: i => g.startLevel(i),
       quit: () => g.quit(),
       spawn: (t, boss = false) => g.spawnEnemy(t, boss),
