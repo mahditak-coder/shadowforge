@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T03:37:30.596Z",
+  "started": "2026-12-05T03:50:23.219Z",
   "modes": [
     {
       "mode": "A",
@@ -258,23 +258,23 @@
       "id": "silhouette",
       "expected": "پیکسل بدن > ۵۰۰ و اجزا > ۰",
       "observed": {
-        "pixels": 33814,
+        "pixels": 33768,
         "parts": {
           "head": {
             "triangles": 300,
-            "pixels": 7678
+            "pixels": 7520
           },
           "torso": {
             "triangles": 360,
-            "pixels": 13357
+            "pixels": 13396
           },
           "armL": {
             "triangles": 228,
-            "pixels": 4315
+            "pixels": 4296
           },
           "armR": {
             "triangles": 228,
-            "pixels": 4448
+            "pixels": 4438
           },
           "legL": {
             "triangles": 120,
@@ -286,11 +286,11 @@
           },
           "weapon": {
             "triangles": 132,
-            "pixels": 2843
+            "pixels": 2872
           },
           "cape": {
             "triangles": 48,
-            "pixels": 3246
+            "pixels": 3335
           }
         }
       },

@@ -147,13 +147,13 @@ export class Game {
     const heroId = save.data.hero in Object.fromEntries(['knight','mage','ranger','frost','assassin'].map(x => [x,1])) ? save.data.hero : 'knight';
     this.player = new Fighter(this, heroId);
     this.setupPlayerVisibility();
-    if (this.diagMode) this.applyDiagMode(this.diagMode);
     this.input.clear();
     this.input.enabled = true;
     this.state = 'playing';
     this.ui.hideScreens();
     this.audio.startMusic(this.zoneIndex);
     this.spawnWave();
+    if (this.diagMode) this.applyDiagMode(this.diagMode); /* پس از spawn دشمنان */
     this.placeCrystals();
     this.ui.toast(ZONES[this.zoneIndex].name);
     this.updateCamera(0, true);
@@ -498,8 +498,11 @@ export class Game {
       case 'C': if (p) p.root.visible = false; break;
       case 'E': p?.root.traverse(o => { if (o.isMesh && o.material?.color) o.material.color.setRGB(1, 1, 1); }); break;
       case 'F': if (p?.actor?.mixer) p.actor.mixer.timeScale = 0; break;
+      case 'G': if (p?.actor?.mixer) p.actor.mixer.timeScale = 1; break;
       case 'J': this.cameraFixed = true; break;
-      case 'I': /* پاس دوم در 1.1.3 حذف شد؛ وضعیت معادل H است */ break;
+      case 'K': this.cameraFixed = false; break;
+      case 'D': case 'H': /* حالت پایهٔ صریح: همهٔ لایهها فعال، بدون پاس دوم */ break;
+      case 'I': /* پاس دوم در 1.1.3 حذف شد؛ معادل H */ break;
       default: break;
     }
     return this.diagMode;
@@ -537,7 +540,7 @@ export class Game {
       `camera=(${g.camera.position.x.toFixed(1)},${g.camera.position.y.toFixed(1)},${g.camera.position.z.toFixed(1)}) fixed=${g.cameraFixed}`,
       `frustumPass=${box ? new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(
         g.camera.projectionMatrix, g.camera.matrixWorldInverse)).intersectsBox(box) : '-'}`,
-      `material=${g.scene.children.find(o => o.name?.startsWith('char-'))?.children?.[0]?.material?.type || 'n/a'} vertexColors=true fog=false`,
+      `material=${(() => { let m = 'none'; p?.root.traverse(o => { if (o.isMesh && o.material?.vertexColors) m = o.material.type; }); return m; })()} vertexColors=true fog=false`,
       `animation=${p?.actor.sm.current} timeScale=${p?.actor.mixer.timeScale}`,
       `capsule=${g.capsule ? 'ON' : 'OFF'} pass2=REMOVED`,
       `softwareBodyPixels=${probe.bodyPixels} parts=${JSON.stringify(probe.parts || {})}`,

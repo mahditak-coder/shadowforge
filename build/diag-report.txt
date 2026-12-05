@@ -3,15 +3,15 @@ versionName=1.1.3 versionCode=10103 package=com.aifactory.test.shadowforge
 webgl=CONTEXT_LOST error=37442
 webgl2=true
 drawCalls=127 triangles=9356 programs=2
-renderState=playing diagMode=D fps=62.6
+renderState=playing diagMode=D fps=58.7
 player.exists=true rootVisible=true meshes=22 renderable=22
-playerWorld=(1.23,0.12,6.55) scale=1.12
-bbox=0.42,0.09,6.10 .. 1.94,2.38,6.97
-camera=(25.2,26.0,30.5) fixed=false
+playerWorld=(-0.92,0.12,6.56) scale=1.12
+bbox=-1.79,0.09,6.13 .. -0.19,2.38,6.98
+camera=(23.1,26.0,30.6) fixed=false
 frustumPass=true
-material=n/a vertexColors=true fog=false
+material=MeshBasicMaterial vertexColors=true fog=false
 animation=idle timeScale=1
 capsule=OFF pass2=REMOVED
-softwareBodyPixels=33569 parts={"head":{"triangles":300,"pixels":7606},"torso":{"triangles":360,"pixels":13285},"armL":{"triangles":228,"pixels":4316},"armR":{"triangles":228,"pixels":4436},"legL":{"triangles":120,"pixels":6906},"legR":{"triangles":120,"pixels":6942},"weapon":{"triangles":132,"pixels":2946},"cape":{"triangles":48,"pixels":3003}}
+softwareBodyPixels=33768 parts={"head":{"triangles":300,"pixels":7483},"torso":{"triangles":360,"pixels":13384},"armL":{"triangles":228,"pixels":4290},"armR":{"triangles":228,"pixels":4449},"legL":{"triangles":120,"pixels":6906},"legR":{"triangles":120,"pixels":6942},"weapon":{"triangles":132,"pixels":2878},"cape":{"triangles":48,"pixels":3341}}
 webglPixelProbe=BLOCKED(context-lost) heroPixels=-
 consoleErrors=[]

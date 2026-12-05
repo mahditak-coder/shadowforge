@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T03:37:53.023Z",
+  "started": "2026-12-05T03:50:34.794Z",
   "tests": [
     {
       "id": "modelStats",
@@ -36,22 +36,22 @@
       "method": "لمس همزمان جویاستیک و حمله",
       "expected": "جابهجایی > 0.2 و اجرای حمله در همان بازه",
       "observed": {
-        "moved": 1.272,
-        "attacksBefore": 4,
+        "moved": 1.082,
+        "attacksBefore": 3,
         "attacksAfter": 6,
         "hpBefore": 82,
-        "hpAfter": 67,
-        "runDamageCumulative": 63,
-        "move": 0.7619050997751873,
-        "attackState": "attack",
+        "hpAfter": 82,
+        "runDamageCumulative": 58,
+        "move": 0.7619044517709911,
+        "attackState": "attack2",
         "busy": true,
         "joyId": 6,
         "aim": {
-          "jx": 0.7516151516576941,
-          "jy": 0.6596018979646595,
+          "jx": 0.368800443790681,
+          "jy": 0.9295085974103718,
           "hp": 82,
-          "x": 0.349348338473474,
-          "z": 6.08703452065554
+          "x": 0,
+          "z": 6
         }
       },
       "status": "PASS",
@@ -62,9 +62,9 @@
       "method": "لمس همزمان جویاستیک و جاخالی",
       "expected": "جابهجایی > 0.3 و مصونیت",
       "observed": {
-        "moved": 3.965,
-        "dodge": -0.009500000000000005,
-        "inv": 0.07279999999888248
+        "moved": 3.891,
+        "dodge": -0.009099999999627493,
+        "inv": 0.05729999999888245
       },
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
@@ -74,8 +74,8 @@
       "method": "لمس همزمان جویاستیک و پرش",
       "expected": "y>0 و حالت jump/fall",
       "observed": {
-        "y": 1.426010860002937,
-        "vy": 3.269599999975413,
+        "y": 1.431381259998755,
+        "vy": 3.282800000008195,
         "grounded": false,
         "state": "jump"
       },

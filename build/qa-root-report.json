@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T03:38:05.198Z",
+  "started": "2026-12-05T03:50:46.843Z",
   "tests": [
     {
       "id": "isolatedSilhouette",
@@ -9,7 +9,7 @@
         "mode": "isolated-unlit",
         "width": 640,
         "height": 360,
-        "bodyPixels": 33788,
+        "bodyPixels": 33785,
         "bbox": [
           234,
           17,
@@ -19,19 +19,19 @@
         "parts": {
           "head": {
             "triangles": 300,
-            "pixels": 7489
+            "pixels": 7490
           },
           "torso": {
             "triangles": 360,
-            "pixels": 13375
+            "pixels": 13373
           },
           "armL": {
             "triangles": 228,
-            "pixels": 4293
+            "pixels": 4296
           },
           "armR": {
             "triangles": 228,
-            "pixels": 4446
+            "pixels": 4445
           },
           "legL": {
             "triangles": 120,
@@ -47,7 +47,7 @@
           },
           "cape": {
             "triangles": 48,
-            "pixels": 3325
+            "pixels": 3330
           }
         }
       },
@@ -76,7 +76,7 @@
           },
           "torso": {
             "triangles": 360,
-            "pixels": 233
+            "pixels": 232
           },
           "armL": {
             "triangles": 228,
@@ -112,23 +112,23 @@
       "expected": "بدن در Idle/Walk/Attack/Dodge/Jump > ۲۰۰ پیکسل",
       "observed": {
         "idle": {
-          "pixels": 33806,
+          "pixels": 33811,
           "parts": 8
         },
         "walk": {
-          "pixels": 33783,
+          "pixels": 33798,
           "parts": 8
         },
         "attack": {
-          "pixels": 33994,
+          "pixels": 34033,
           "parts": 8
         },
         "dodge": {
-          "pixels": 36381,
+          "pixels": 38636,
           "parts": 8
         },
         "jump": {
-          "pixels": 32143,
+          "pixels": 32005,
           "parts": 8
         }
       },

@@ -13,7 +13,7 @@
 | حالت D — کامل | `applyDiagMode('D')` |همه=true | PASS |
 | حالت E — متریال ساده | `applyDiagMode('E')` | رنگ متریال سفید/روشن | PASS |
 | حالت F/G — انیمیشن | timeScale 0/1 | 0/1 ثبت شد | PASS |
-| حالت H/I — پاس دوم | پاس دوم حذف شد | رفتار یکسان | PASS |
+| حالت H/I — پاس دوم | پاس دوم حذف شد | H حالت پایهٔ صریح است؛ I مستندکنندهٔ حذف پاس دوم (no-op عمدی) | PASS (کد) |
 | حالت J/K — دوربین | cameraFixed true/false | ثبت شد | PASS |
 | کپسول آزمایشی | `toggleCapsule()` | ON/OFF | PASS |
 | گزارش متنی | `diagReport()` | تمام ۱۴ فیلد موجود | PASS |

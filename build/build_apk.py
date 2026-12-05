@@ -3,6 +3,7 @@
 قفل افقی + تمامصفحهٔ غوطهور + حفظ چرخهٔ عمر Activity.
 """
 import json
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -91,6 +92,8 @@ opts = {
     "version": "1.1.3",
 }
 report = {"ok": False, "engine": eng.id, "version": "1.1.3",
+          "source_head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+          "source_branch": subprocess.check_output(["git", "branch", "--show-current"], text=True).strip(),
           "orientation": "landscape", "immersive": False, "stages": []}
 try:
     av = eng.available()
