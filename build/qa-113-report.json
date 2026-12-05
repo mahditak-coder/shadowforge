@@ -1,0 +1,304 @@
+{
+  "started": "2026-12-05T03:37:30.596Z",
+  "modes": [
+    {
+      "mode": "A",
+      "desc": "فقط player، بدون محیط/افکت",
+      "state": {
+        "world": false,
+        "hero": true,
+        "enemies": [
+          false,
+          false,
+          false
+        ],
+        "vfx": false,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-A.png"
+    },
+    {
+      "mode": "B",
+      "desc": "player + محیط، بدون افکت",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          false,
+          false,
+          false
+        ],
+        "vfx": false,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-B.png"
+    },
+    {
+      "mode": "C",
+      "desc": "محیط و افکت بدون player",
+      "state": {
+        "world": true,
+        "hero": false,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-C.png"
+    },
+    {
+      "mode": "D",
+      "desc": "همه چیز",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-D.png"
+    },
+    {
+      "mode": "E",
+      "desc": "متریال ساده و روشن",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-E.png"
+    },
+    {
+      "mode": "F",
+      "desc": "انیمیشن خاموش",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 0,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-F.png"
+    },
+    {
+      "mode": "G",
+      "desc": "انیمیشن فعال",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-G.png"
+    },
+    {
+      "mode": "H",
+      "desc": "بدون پاس دوم",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-H.png"
+    },
+    {
+      "mode": "I",
+      "desc": "پاس دوم (حذفشده)",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-I.png"
+    },
+    {
+      "mode": "J",
+      "desc": "دوربین ثابت",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": true,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-J.png"
+    },
+    {
+      "mode": "K",
+      "desc": "دوربین دنبالکننده",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-K.png"
+    }
+  ],
+  "tests": [
+    {
+      "id": "capsule",
+      "expected": "کپسول آزمایشی روشن قابل فعال/غیرفعال",
+      "observed": {
+        "on": true,
+        "off": false
+      },
+      "status": "PASS",
+      "evidence": "build/qa-113-report.json"
+    },
+    {
+      "id": "textReport",
+      "expected": "گزارش متنی قابل کپی با تمام فیلدها",
+      "observed": {
+        "missing": [],
+        "lines": 17
+      },
+      "status": "PASS",
+      "evidence": "build/diag-report.txt"
+    },
+    {
+      "id": "silhouette",
+      "expected": "پیکسل بدن > ۵۰۰ و اجزا > ۰",
+      "observed": {
+        "pixels": 33814,
+        "parts": {
+          "head": {
+            "triangles": 300,
+            "pixels": 7678
+          },
+          "torso": {
+            "triangles": 360,
+            "pixels": 13357
+          },
+          "armL": {
+            "triangles": 228,
+            "pixels": 4315
+          },
+          "armR": {
+            "triangles": 228,
+            "pixels": 4448
+          },
+          "legL": {
+            "triangles": 120,
+            "pixels": 6906
+          },
+          "legR": {
+            "triangles": 120,
+            "pixels": 6942
+          },
+          "weapon": {
+            "triangles": 132,
+            "pixels": 2843
+          },
+          "cape": {
+            "triangles": 48,
+            "pixels": 3246
+          }
+        }
+      },
+      "status": "PASS",
+      "evidence": "build/qa-113-report.json"
+    }
+  ],
+  "summary": {
+    "PASS": 3
+  }
+}

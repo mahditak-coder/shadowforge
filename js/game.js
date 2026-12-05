@@ -16,13 +16,7 @@ export class Game {
   constructor(canvas) {
     this.canvas = canvas;
     this.scene = new THREE.Scene();
-    /* لایهٔ اختصاصی قهرمان: بدون مه/سایه/occlusion، همیشه روی صحنه رندر میشود */
-    this.heroLayer = new THREE.Scene();
-    const hl = new THREE.HemisphereLight(0xffffff, 0x666677, 1.4);
-    const hd = new THREE.DirectionalLight(0xfff0d0, 1.5);
-    hd.position.set(-4, 8, 6);
-    this.heroLayer.add(hl, hd);
-    this.heroUnlit = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+    /* مدلها با متریال ساده و رنگپخته رندر میشوند؛ پاس دوم حذف شد */
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true,
       powerPreference: 'high-performance', preserveDrawingBuffer: true });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -69,9 +63,16 @@ export class Game {
     this.time = 0;
     this.hitStop = 0;
     this.debug = new URLSearchParams(location.search).has('debug');
+    this.diagMode = new URLSearchParams(location.search).get('diag') || '';
+    this.cameraFixed = false;
+    this.capsule = null;
+    this.consoleErrors = [];
+    window.addEventListener('error', e => this.consoleErrors.push(String(e.message).slice(0, 200)));
     if (this.debug) {
       for (const [id, fn] of [['btn-debug-iso', () => this.toggleIsolatedView()],
-        ['btn-debug-shot', () => this.captureScreenshot()]]) {
+        ['btn-debug-shot', () => this.captureScreenshot()],
+        ['btn-debug-report', () => this.copyReport()],
+        ['btn-debug-capsule', () => this.toggleCapsule()]]) {
         const b = document.getElementById(id);
         if (b) { b.classList.remove('hidden'); b.addEventListener('click', fn); }
       }
@@ -114,7 +115,7 @@ export class Game {
   }
   updateCamera(dt, instant = false) {
     const p = this.player;
-    if (p) this.camTarget.set(p.x, 0, p.z);
+    if (p && !this.cameraFixed) this.camTarget.set(p.x, 0, p.z);
     const a = this.camAngle;
     const ox = Math.sin(a) * this.camDist, oz = Math.cos(a) * this.camDist;
     let sx = 0, sy = 0;
@@ -146,6 +147,7 @@ export class Game {
     const heroId = save.data.hero in Object.fromEntries(['knight','mage','ranger','frost','assassin'].map(x => [x,1])) ? save.data.hero : 'knight';
     this.player = new Fighter(this, heroId);
     this.setupPlayerVisibility();
+    if (this.diagMode) this.applyDiagMode(this.diagMode);
     this.input.clear();
     this.input.enabled = true;
     this.state = 'playing';
@@ -461,31 +463,97 @@ export class Game {
     this.vfx.update(dt, this.camera, window.innerWidth, window.innerHeight);
     this.updateCamera(dt);
     this.renderer.render(this.scene, this.camera);
-    this.renderHeroLayer();
   }
 
-  /* دومین پاس رندر: قهرمان با متریال Unlit و عمق پاکشده، همیشه دیدنی */
-  renderHeroLayer() {
+  /* حالتهای تشخیصی A..K — هر کدام یک لایه از زنجیره رندر را جدا میکند */
+  applyDiagMode(mode = '') {
+    this.diagMode = mode;
     const p = this.player;
-    if (!p || !p.root.visible || !p.alive || this.renderer.getContext().isContextLost()) return;
-    const parent = p.root.parent;
-    const swapped = [];
-    p.root.traverse(o => {
-      if (o.isMesh && o.material?.isMeshStandardMaterial) {
-        swapped.push([o, o.material]);
-        o.material = this.heroUnlit;
-      }
-    });
-    this.heroLayer.add(p.root);
-    const auto = this.renderer.autoClear, shadowAuto = this.renderer.shadowMap.autoUpdate;
-    this.renderer.autoClear = false;
-    this.renderer.shadowMap.autoUpdate = false;
-    this.renderer.clearDepth();
-    this.renderer.render(this.heroLayer, this.camera);
-    this.renderer.autoClear = auto;
-    this.renderer.shadowMap.autoUpdate = shadowAuto;
-    if (parent) parent.add(p.root);
-    for (const [o, m] of swapped) o.material = m;
+    this.world.group.visible = true;
+    if (p) {
+      p.root.visible = true;
+      if (p.actor?.mixer) p.actor.mixer.timeScale = 1;
+      p.root.traverse(o => {
+        if (o.isMesh && o.material?.userData?.diagOriginalColor)
+          o.material.color.copy(o.material.userData.diagOriginalColor);
+        if (o.isMesh && o.material?.vertexColors)
+          o.material.userData.diagOriginalColor = o.material.color.clone();
+      });
+    }
+    for (const e of this.enemies) e.root.visible = true;
+    this.vfx.add.points.visible = true;
+    this.vfx.soft.points.visible = true;
+    if (this.playerRing) this.playerRing.visible = true;
+    if (this.playerLight) this.playerLight.visible = true;
+    this.cameraFixed = false;
+    switch (mode) {
+      case 'A': this.world.group.visible = false; this.enemies.forEach(e => e.root.visible = false);
+        this.vfx.add.points.visible = this.vfx.soft.points.visible = false;
+        if (this.playerRing) this.playerRing.visible = false;
+        if (this.playerLight) this.playerLight.visible = false;
+        break;
+      case 'B': this.enemies.forEach(e => e.root.visible = false);
+        this.vfx.add.points.visible = this.vfx.soft.points.visible = false;
+        break;
+      case 'C': if (p) p.root.visible = false; break;
+      case 'E': p?.root.traverse(o => { if (o.isMesh && o.material?.color) o.material.color.setRGB(1, 1, 1); }); break;
+      case 'F': if (p?.actor?.mixer) p.actor.mixer.timeScale = 0; break;
+      case 'J': this.cameraFixed = true; break;
+      case 'I': /* پاس دوم در 1.1.3 حذف شد؛ وضعیت معادل H است */ break;
+      default: break;
+    }
+    return this.diagMode;
+  }
+  toggleCapsule() {
+    if (this.capsule) {
+      this.scene.remove(this.capsule);
+      this.capsule.geometry.dispose(); this.capsule.material.dispose();
+      this.capsule = null;
+      return false;
+    }
+    this.capsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 1.1, 4, 8),
+      new THREE.MeshBasicMaterial({ color: 0x00ffff, fog: false, depthTest: false, toneMapped: false }));
+    this.capsule.renderOrder = 999;
+    this.scene.add(this.capsule);
+    return true;
+  }
+  diagReport() {
+    const g = this, p = g.player, r = g.renderer, gl = r.getContext();
+    const box = p ? new THREE.Box3().setFromObject(p.root) : null;
+    let meshes = 0, visibleMeshes = 0;
+    p?.root.traverse(o => { if (o.isMesh) { meshes++; if (o.visible && o.material.visible) visibleMeshes++; } });
+    const probe = g.softwareProbe(true);
+    const vis = g.visibilityProbe();
+    return [
+      `SHADOWFORGE DIAGNOSTIC REPORT v${'1.1.3'}`,
+      `versionName=1.1.3 versionCode=10103 package=com.aifactory.test.shadowforge`,
+      `webgl=${gl ? (gl.isContextLost() ? 'CONTEXT_LOST' : 'OK') : 'NONE'} error=${gl?.getError?.()}`,
+      `webgl2=${gl instanceof WebGL2RenderingContext}`,
+      `drawCalls=${r.info.render.calls} triangles=${r.info.render.triangles} programs=${r.info.programs?.length}`,
+      `renderState=${g.state} diagMode=${g.diagMode || '-'} fps=${g.fps.toFixed(1)}`,
+      `player.exists=${!!p} rootVisible=${p?.root.visible} meshes=${meshes} renderable=${visibleMeshes}`,
+      `playerWorld=(${p?.x.toFixed(2)},${p?.y.toFixed(2)},${p?.z.toFixed(2)}) scale=${p?.root.scale.x}`,
+      `bbox=${box ? box.min.toArray().map(n => n.toFixed(2)).join(',') + ' .. ' + box.max.toArray().map(n => n.toFixed(2)).join(',') : '-'}`,
+      `camera=(${g.camera.position.x.toFixed(1)},${g.camera.position.y.toFixed(1)},${g.camera.position.z.toFixed(1)}) fixed=${g.cameraFixed}`,
+      `frustumPass=${box ? new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(
+        g.camera.projectionMatrix, g.camera.matrixWorldInverse)).intersectsBox(box) : '-'}`,
+      `material=${g.scene.children.find(o => o.name?.startsWith('char-'))?.children?.[0]?.material?.type || 'n/a'} vertexColors=true fog=false`,
+      `animation=${p?.actor.sm.current} timeScale=${p?.actor.mixer.timeScale}`,
+      `capsule=${g.capsule ? 'ON' : 'OFF'} pass2=REMOVED`,
+      `softwareBodyPixels=${probe.bodyPixels} parts=${JSON.stringify(probe.parts || {})}`,
+      `webglPixelProbe=${vis.lost ? 'BLOCKED(context-lost)' : vis.heroPixels > 100 ? 'PASS' : 'FAIL'} heroPixels=${vis.heroPixels ?? '-'}`,
+      `consoleErrors=${JSON.stringify(g.consoleErrors.slice(-5))}`
+    ].join('\n');
+  }
+  async copyReport() {
+    const text = this.diagReport();
+    try { await navigator.clipboard.writeText(text); this.ui?.toast('گزارش فنی کپی شد'); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;z-index:99999;inset:20px;width:90%;height:80%';
+      document.body.appendChild(ta); ta.select();
+    }
+    return text;
   }
 
   /* رندر نرمافزاری مستقل از هندسهٔ واقعی بازیکن: بدون WebGL، بدون مه، سایه، VFX و محیط.
@@ -752,6 +820,9 @@ export class Game {
       modelStats: id => modelStats(id),
       visibilityProbe: () => g.visibilityProbe(),
       softwareProbe: isolated => g.softwareProbe(isolated),
+      applyDiagMode: mode => g.applyDiagMode(mode),
+      diagReport: () => g.diagReport(),
+      toggleCapsule: () => g.toggleCapsule(),
       startLevel: i => g.startLevel(i),
       quit: () => g.quit(),
       spawn: (t, boss = false) => g.spawnEnemy(t, boss),

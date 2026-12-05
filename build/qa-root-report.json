@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T02:58:14.900Z",
+  "started": "2026-12-05T03:38:05.198Z",
   "tests": [
     {
       "id": "isolatedSilhouette",
@@ -9,7 +9,7 @@
         "mode": "isolated-unlit",
         "width": 640,
         "height": 360,
-        "bodyPixels": 33770,
+        "bodyPixels": 33788,
         "bbox": [
           234,
           17,
@@ -19,19 +19,19 @@
         "parts": {
           "head": {
             "triangles": 300,
-            "pixels": 7495
+            "pixels": 7489
           },
           "torso": {
             "triangles": 360,
-            "pixels": 13367
+            "pixels": 13375
           },
           "armL": {
             "triangles": 228,
-            "pixels": 4311
+            "pixels": 4293
           },
           "armR": {
             "triangles": 228,
-            "pixels": 4444
+            "pixels": 4446
           },
           "legL": {
             "triangles": 120,
@@ -43,11 +43,11 @@
           },
           "weapon": {
             "triangles": 132,
-            "pixels": 2879
+            "pixels": 2878
           },
           "cape": {
             "triangles": 48,
-            "pixels": 3332
+            "pixels": 3325
           }
         }
       },
@@ -62,7 +62,7 @@
         "mode": "scene-colors",
         "width": 640,
         "height": 360,
-        "bodyPixels": 583,
+        "bodyPixels": 586,
         "bbox": [
           309,
           141,
@@ -72,11 +72,11 @@
         "parts": {
           "head": {
             "triangles": 300,
-            "pixels": 117
+            "pixels": 118
           },
           "torso": {
             "triangles": 360,
-            "pixels": 234
+            "pixels": 233
           },
           "armL": {
             "triangles": 228,
@@ -96,7 +96,7 @@
           },
           "weapon": {
             "triangles": 132,
-            "pixels": 52
+            "pixels": 51
           },
           "cape": {
             "triangles": 48,
@@ -112,23 +112,23 @@
       "expected": "بدن در Idle/Walk/Attack/Dodge/Jump > ۲۰۰ پیکسل",
       "observed": {
         "idle": {
-          "pixels": 33834,
+          "pixels": 33806,
           "parts": 8
         },
         "walk": {
-          "pixels": 33799,
+          "pixels": 33783,
           "parts": 8
         },
         "attack": {
-          "pixels": 34035,
+          "pixels": 33994,
           "parts": 8
         },
         "dodge": {
-          "pixels": 35593,
+          "pixels": 36381,
           "parts": 8
         },
         "jump": {
-          "pixels": 31963,
+          "pixels": 32143,
           "parts": 8
         }
       },

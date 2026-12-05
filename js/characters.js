@@ -4,6 +4,8 @@ import * as THREE from '../vendor/three/three.module.js';
 import { HEROES, ENEMIES, BOSSES } from './config.js';
 import { TAU, clamp, damp } from './utils.js';
 
+/* سایهٔ وجوه مستقیماً در رنگ رئوس پخته میشود تا مدل به Shader نور پیچیده وابسته نباشد */
+const FACE_SHADE = [1.0, 0.82, 0.92, 0.86, 1.18, 0.55];
 const BOX_FACES = [
   { n: [0, 0, 1],  v: [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]] },
   { n: [0, 0,-1],  v: [[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]] },
@@ -20,7 +22,9 @@ class VoxelBatch {
     boxCounter++;
     const c = new THREE.Color(color);
     const cos = Math.cos(rotY), sin = Math.sin(rotY);
-    for (const face of BOX_FACES) {
+    for (let f = 0; f < BOX_FACES.length; f++) {
+      const face = BOX_FACES[f];
+      const shade = FACE_SHADE[f];
       const base = this.count * 4;
       const nx = face.n[0] * cos + face.n[2] * sin;
       const nz = -face.n[0] * sin + face.n[2] * cos;
@@ -28,7 +32,7 @@ class VoxelBatch {
         const vx = v[0] * sx * 0.5, vy = v[1] * sy * 0.5, vz = v[2] * sz * 0.5;
         this.pos.push(x + vx * cos + vz * sin, y + vy, z - vx * sin + vz * cos);
         this.nor.push(nx, face.n[1], nz);
-        this.col.push(c.r, c.g, c.b);
+        this.col.push(clamp(c.r * shade, 0, 1), clamp(c.g * shade, 0, 1), clamp(c.b * shade, 0, 1));
       }
       this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
       this.count += 4;
@@ -63,8 +67,10 @@ function getGlowTexture() {
   return glowTexture;
 }
 
-const solidMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.72, metalness: 0.18 });
-const metalMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.35, metalness: 0.78 });
+/* MeshBasicMaterial: سادهترین Shader ممکن در WebGL1/Android WebView.
+   نور و سایهٔ ووکسلها قبلاً در رنگ رئوس پخته شده است. */
+const solidMat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false });
+const metalMat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false });
 const glowMat  = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
 
 function joint(name, parent, x = 0, y = 0, z = 0) {
@@ -612,9 +618,9 @@ export function makeCharacter(id, opts = {}) {
   /* هر بازیگر کپی اختصاصی از متریالها دارد تا فلاش ضربه روی بقیه اثر نگذارد */
   actor.flashMaterials = [];
   root.traverse(o => {
-    if (o.isMesh && o.material?.isMeshStandardMaterial) {
+    if (o.isMesh && o.material?.isMeshBasicMaterial && o.material.vertexColors) {
       o.material = o.material.clone();
-      actor.flashMaterials.push({ mat: o.material, emissive: o.material.emissive.clone() });
+      actor.flashMaterials.push({ mat: o.material, color: o.material.color.clone() });
     }
   });
   actor.flash = 0;
@@ -640,10 +646,10 @@ export function updateCharacter(actor, dt) {
     actor.flash = Math.max(0, actor.flash - dt);
     const k = actor.flash / 0.18;
     for (const e of actor.flashMaterials)
-      e.mat.emissive.copy(e.emissive).add(new THREE.Color(0xff7a5a).multiplyScalar(k * 0.85));
+      e.mat.color.copy(e.color).lerp(new THREE.Color(0xffd9c0), k * 0.8);
     actor._flashing = true;
   } else if (actor._flashing) {
-    for (const e of actor.flashMaterials) e.mat.emissive.copy(e.emissive);
+    for (const e of actor.flashMaterials) e.mat.color.copy(e.color);
     actor._flashing = false;
   }
 }

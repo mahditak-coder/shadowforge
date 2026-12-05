@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T02:58:21.116Z",
+  "started": "2026-12-05T03:37:53.023Z",
   "tests": [
     {
       "id": "modelStats",
@@ -27,7 +27,7 @@
       "id": "holdAttack",
       "method": "نگهداشتن انگشت روی دکمهٔ حمله به مدت ۱ ثانیه",
       "expected": ">=2 حمله",
-      "observed": 2,
+      "observed": 3,
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
     },
@@ -36,22 +36,22 @@
       "method": "لمس همزمان جویاستیک و حمله",
       "expected": "جابهجایی > 0.2 و اجرای حمله در همان بازه",
       "observed": {
-        "moved": 1.087,
-        "attacksBefore": 3,
-        "attacksAfter": 5,
-        "hpBefore": 80,
-        "hpAfter": 52,
-        "runDamageCumulative": 78,
-        "move": 0.7619044811633396,
+        "moved": 1.272,
+        "attacksBefore": 4,
+        "attacksAfter": 6,
+        "hpBefore": 82,
+        "hpAfter": 67,
+        "runDamageCumulative": 63,
+        "move": 0.7619050997751873,
         "attackState": "attack",
         "busy": true,
         "joyId": 6,
         "aim": {
-          "jx": 0.6342644176213648,
-          "jy": -0.7731161934272434,
-          "hp": 80,
-          "x": -0.3548551186198293,
-          "z": 5.964990093662402
+          "jx": 0.7516151516576941,
+          "jy": 0.6596018979646595,
+          "hp": 82,
+          "x": 0.349348338473474,
+          "z": 6.08703452065554
         }
       },
       "status": "PASS",
@@ -62,9 +62,9 @@
       "method": "لمس همزمان جویاستیک و جاخالی",
       "expected": "جابهجایی > 0.3 و مصونیت",
       "observed": {
-        "moved": 3.96,
-        "dodge": -0.009800000000745136,
-        "inv": 0.07329999999888245
+        "moved": 3.965,
+        "dodge": -0.009500000000000005,
+        "inv": 0.07279999999888248
       },
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
@@ -74,8 +74,8 @@
       "method": "لمس همزمان جویاستیک و پرش",
       "expected": "y>0 و حالت jump/fall",
       "observed": {
-        "y": 1.4401749999998694,
-        "vy": 3.252000000000002,
+        "y": 1.426010860002937,
+        "vy": 3.269599999975413,
         "grounded": false,
         "state": "jump"
       },
