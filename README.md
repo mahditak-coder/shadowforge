@@ -2,12 +2,12 @@
 
 بازی اکشن فانتزی ایزومتریک ۲٫۵ بعدی برای اندروید — کاملاً مستقل، آفلاین و بدون وابستگی به اینترنت.
 
-**وضعیت:** بیلد ۱٫۱٫۳ — نجات کامل: متریال سادهٔ character، حذف پاس دوم، حالتهای تشخیصی A–K و گزارش قابل کپی
+**وضعیت:** بیلد ۱٫۱٫۴ — بازیابی بصری: متریال Lambert با emissive، تعمیر رنگ رئوس ۱۸ مدل و نورپردازی پایه
 
 **مخزن عمومی:** https://github.com/mahditak-coder/shadowforge
-شاخهها: `game/shadowforge-v1` (۱٫۰٫۰) · `upgrade/1.1-quality-overhaul` (۱٫۱٫۰) · `fix/1.1.1-visual-gameplay-audit` (۱٫۱٫۱) · `fix/player-render-root-cause` (۱٫۱٫۲) · `fix/full-game-recovery-113` (۱٫۱٫۳)
+شاخهها: `game/shadowforge-v1` (۱٫۰٫۰) · `upgrade/1.1-quality-overhaul` (۱٫۱٫۰) · `fix/1.1.1-visual-gameplay-audit` (۱٫۱٫۱) · `fix/player-render-root-cause` (۱٫۱٫۲) · `fix/full-game-recovery-113` (۱٫۱٫۳) · `fix/character-visual-recovery-114` (۱٫۱٫۴)
 
-**گزارش نجات:** `docs/RECOVERY-1.1.3.md` · **QA:** `docs/QA-1.1.3.md`
+**گزارش بازیابی:** `docs/RECOVERY-1.1.4.md` · **QA:** `docs/QA-1.1.3.md`, `docs/QA-1.1.4.md`
 
 ---
 

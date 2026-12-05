@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T03:50:23.219Z",
+  "started": "2026-12-05T04:42:06.333Z",
   "modes": [
     {
       "mode": "A",
@@ -231,6 +231,27 @@
         }
       },
       "image": "build/mode-K.png"
+    },
+    {
+      "mode": "M",
+      "desc": "متریال ساده و روشن برای مقایسه",
+      "state": {
+        "world": true,
+        "hero": true,
+        "enemies": [
+          true,
+          true,
+          true
+        ],
+        "vfx": true,
+        "mixer": 1,
+        "cameraFixed": false,
+        "probe": {
+          "lost": true,
+          "pixels": 0
+        }
+      },
+      "image": "build/mode-M.png"
     }
   ],
   "tests": [
@@ -249,20 +270,136 @@
       "expected": "گزارش متنی قابل کپی با تمام فیلدها",
       "observed": {
         "missing": [],
-        "lines": 17
+        "lines": 19
       },
       "status": "PASS",
       "evidence": "build/diag-report.txt"
     },
     {
+      "id": "allModels",
+      "expected": "۱۸ مدل با میانگین رنگ بعد از تعمیر > ۰٫۲۵",
+      "observed": [
+        {
+          "id": "knight",
+          "avg": 0.437,
+          "repaired": 4,
+          "meshes": 20
+        },
+        {
+          "id": "mage",
+          "avg": 0.382,
+          "repaired": 7,
+          "meshes": 9
+        },
+        {
+          "id": "ranger",
+          "avg": 0.38,
+          "repaired": 6,
+          "meshes": 9
+        },
+        {
+          "id": "frost",
+          "avg": 0.431,
+          "repaired": 3,
+          "meshes": 10
+        },
+        {
+          "id": "assassin",
+          "avg": 0.412,
+          "repaired": 7,
+          "meshes": 11
+        },
+        {
+          "id": "skeleton",
+          "avg": 0.442,
+          "repaired": 3,
+          "meshes": 9
+        },
+        {
+          "id": "darkArcher",
+          "avg": 0.356,
+          "repaired": 7,
+          "meshes": 8
+        },
+        {
+          "id": "armored",
+          "avg": 0.356,
+          "repaired": 8,
+          "meshes": 9
+        },
+        {
+          "id": "stoneGolem",
+          "avg": 0.383,
+          "repaired": 5,
+          "meshes": 9
+        },
+        {
+          "id": "wraith",
+          "avg": 0.414,
+          "repaired": 6,
+          "meshes": 9
+        },
+        {
+          "id": "darkMage",
+          "avg": 0.417,
+          "repaired": 7,
+          "meshes": 9
+        },
+        {
+          "id": "fireBeast",
+          "avg": 0.358,
+          "repaired": 6,
+          "meshes": 8
+        },
+        {
+          "id": "iceThing",
+          "avg": 0.441,
+          "repaired": 2,
+          "meshes": 8
+        },
+        {
+          "id": "swift",
+          "avg": 0.419,
+          "repaired": 7,
+          "meshes": 11
+        },
+        {
+          "id": "brute",
+          "avg": 0.337,
+          "repaired": 7,
+          "meshes": 8
+        },
+        {
+          "id": "warden",
+          "avg": 0.392,
+          "repaired": 6,
+          "meshes": 10
+        },
+        {
+          "id": "inferno",
+          "avg": 0.365,
+          "repaired": 7,
+          "meshes": 11
+        },
+        {
+          "id": "frostqueen",
+          "avg": 0.462,
+          "repaired": 2,
+          "meshes": 11
+        }
+      ],
+      "status": "PASS",
+      "evidence": "build/model-audit-114.json"
+    },
+    {
       "id": "silhouette",
       "expected": "پیکسل بدن > ۵۰۰ و اجزا > ۰",
       "observed": {
-        "pixels": 33768,
+        "pixels": 33741,
         "parts": {
           "head": {
             "triangles": 300,
-            "pixels": 7520
+            "pixels": 7552
           },
           "torso": {
             "triangles": 360,
@@ -270,11 +407,11 @@
           },
           "armL": {
             "triangles": 228,
-            "pixels": 4296
+            "pixels": 4287
           },
           "armR": {
             "triangles": 228,
-            "pixels": 4438
+            "pixels": 4447
           },
           "legL": {
             "triangles": 120,
@@ -286,11 +423,11 @@
           },
           "weapon": {
             "triangles": 132,
-            "pixels": 2872
+            "pixels": 2861
           },
           "cape": {
             "triangles": 48,
-            "pixels": 3335
+            "pixels": 3304
           }
         }
       },
@@ -299,6 +436,6 @@
     }
   ],
   "summary": {
-    "PASS": 3
+    "PASS": 4
   }
 }

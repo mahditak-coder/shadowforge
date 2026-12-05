@@ -67,10 +67,12 @@ function getGlowTexture() {
   return glowTexture;
 }
 
-/* MeshBasicMaterial: سادهترین Shader ممکن در WebGL1/Android WebView.
-   نور و سایهٔ ووکسلها قبلاً در رنگ رئوس پخته شده است. */
-const solidMat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false });
-const metalMat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false });
+/* MeshLambertMaterial: Shader ساده و سازگار با WebGL1/WebView، برخلاف MeshBasic
+   به نور واقعی واکنش میدهد و emissive ملایم دارد تا بدن در تاریکی سیاه نشود. */
+const solidMat = new THREE.MeshLambertMaterial({ vertexColors: true,
+  emissive: 0x2a2a30, emissiveIntensity: 0.4, fog: false });
+const metalMat = new THREE.MeshLambertMaterial({ vertexColors: true,
+  emissive: 0x30343c, emissiveIntensity: 0.45, fog: false });
 const glowMat  = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
 
 function joint(name, parent, x = 0, y = 0, z = 0) {
@@ -561,6 +563,39 @@ export class CharacterStateMachine {
   }
 }
 
+/* بررسی و تعمیر programmatic رنگ رئوس تمام مدلها (قهرمان، دشمن، باس) */
+export function validateColors(root) {
+  let meshes = 0, repaired = 0, total = 0;
+  root.traverse(o => {
+    if (!o.isMesh || !o.material?.vertexColors) return;
+    meshes++;
+    const pos = o.geometry?.attributes?.position, col = o.geometry?.attributes?.color;
+    if (!pos || !col || col.count !== pos.count) {
+      o.material.vertexColors = false;
+      o.material.color.setHex(0xc8d4e4);
+      repaired++;
+      return;
+    }
+    let sum = 0;
+    for (let i = 0; i < col.count; i++) sum += (col.getX(i) + col.getY(i) + col.getZ(i)) / 3;
+    const avg = sum / col.count;
+    if (avg < 0.34) {
+      const k = Math.min(6, 0.34 / Math.max(avg, 0.02));
+      for (let i = 0; i < col.count; i++) {
+        col.setXYZ(i, Math.min(1, Math.max(0.16, col.getX(i) * k)),
+          Math.min(1, Math.max(0.16, col.getY(i) * k)),
+          Math.min(1, Math.max(0.16, col.getZ(i) * k)));
+      }
+      col.needsUpdate = true;
+      repaired++;
+    }
+    let after = 0;
+    for (let i = 0; i < col.count; i++) after += (col.getX(i) + col.getY(i) + col.getZ(i)) / 3;
+    total += after / col.count;
+  });
+  return { meshes, repaired, avg: meshes ? +(total / meshes).toFixed(3) : 0 };
+}
+
 /* ---- ساخت شخصیت ---- */
 export function makeCharacter(id, opts = {}) {
   const isHero = !!HEROES.find(h => h.id === id);
@@ -568,9 +603,9 @@ export function makeCharacter(id, opts = {}) {
   const src = isHero ? HEROES.find(h => h.id === id) : (enemy || boss);
   const s = opts.scale || (src.scale || 1);
   const P = {
-    body: opts.body ?? src.color ?? 0x888888,
+    body: opts.body ?? new THREE.Color(src.color ?? 0x888888).lerp(new THREE.Color(0xffffff), 0.14).getHex(),
     trim: opts.trim ?? src.accent ?? 0xffffff,
-    dark: opts.dark ?? new THREE.Color(src.color ?? 0x555555).multiplyScalar(0.45).getHex(),
+    dark: opts.dark ?? new THREE.Color(src.color ?? 0x555555).multiplyScalar(0.68).getHex(),
     metal: opts.metal ?? 0xb9c6d4,
     bone: 0xd8d2be,
     skin: opts.skin ?? (isHero ? 0xd7b491 : 0x9a9184),
@@ -618,12 +653,13 @@ export function makeCharacter(id, opts = {}) {
   /* هر بازیگر کپی اختصاصی از متریالها دارد تا فلاش ضربه روی بقیه اثر نگذارد */
   actor.flashMaterials = [];
   root.traverse(o => {
-    if (o.isMesh && o.material?.isMeshBasicMaterial && o.material.vertexColors) {
+    if (o.isMesh && o.material?.isMeshLambertMaterial && o.material.vertexColors) {
       o.material = o.material.clone();
-      actor.flashMaterials.push({ mat: o.material, color: o.material.color.clone() });
+      actor.flashMaterials.push({ mat: o.material, emissive: o.material.emissive.clone() });
     }
   });
   actor.flash = 0;
+  actor.colorAudit = validateColors(root);
   actor.sm = new CharacterStateMachine(actor);
   actor.sm.set('idle', true);
   return actor;
@@ -646,10 +682,10 @@ export function updateCharacter(actor, dt) {
     actor.flash = Math.max(0, actor.flash - dt);
     const k = actor.flash / 0.18;
     for (const e of actor.flashMaterials)
-      e.mat.color.copy(e.color).lerp(new THREE.Color(0xffd9c0), k * 0.8);
+      e.mat.emissive.copy(e.emissive).lerp(new THREE.Color(0xffd9c0), k * 0.8);
     actor._flashing = true;
   } else if (actor._flashing) {
-    for (const e of actor.flashMaterials) e.mat.color.copy(e.color);
+    for (const e of actor.flashMaterials) e.mat.emissive.copy(e.emissive);
     actor._flashing = false;
   }
 }
@@ -675,7 +711,7 @@ export function modelStats(id = 'knight') {
     if (o.isMesh) { meshes++; vertices += o.geometry?.attributes?.position?.count || 0; }
     if (o.isSprite) sprites++;
   });
-  const stats = { id, boxes: boxCounter, meshes, vertices, sprites };
+  const stats = { id, boxes: boxCounter, meshes, vertices, sprites, colorAudit: actor.colorAudit };
   disposeCharacter(actor);
   return stats;
 }

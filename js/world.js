@@ -38,7 +38,7 @@ export class World {
     this.scene.fog = quality.fog ? new THREE.Fog(z.fog, 30, 88) : null;
 
     /* نورها */
-    const hemi = new THREE.HemisphereLight(z.key, z.ground, 0.85);
+    const hemi = new THREE.HemisphereLight(z.key, z.ground, 1.15);
     this.group.add(hemi); this.lights.push(hemi);
     const key = new THREE.DirectionalLight(z.key, 1.85);
     key.position.set(-14, 24, 10);

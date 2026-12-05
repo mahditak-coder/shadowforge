@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T03:50:34.794Z",
+  "started": "2026-12-05T04:42:30.091Z",
   "tests": [
     {
       "id": "modelStats",
@@ -10,7 +10,12 @@
         "boxes": 118,
         "meshes": 20,
         "vertices": 3264,
-        "sprites": 4
+        "sprites": 4,
+        "colorAudit": {
+          "meshes": 20,
+          "repaired": 4,
+          "avg": 0.437
+        }
       },
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
@@ -27,7 +32,7 @@
       "id": "holdAttack",
       "method": "نگهداشتن انگشت روی دکمهٔ حمله به مدت ۱ ثانیه",
       "expected": ">=2 حمله",
-      "observed": 3,
+      "observed": 2,
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
     },
@@ -36,22 +41,22 @@
       "method": "لمس همزمان جویاستیک و حمله",
       "expected": "جابهجایی > 0.2 و اجرای حمله در همان بازه",
       "observed": {
-        "moved": 1.082,
-        "attacksBefore": 3,
-        "attacksAfter": 6,
-        "hpBefore": 82,
+        "moved": 1.365,
+        "attacksBefore": 2,
+        "attacksAfter": 4,
+        "hpBefore": 95,
         "hpAfter": 82,
-        "runDamageCumulative": 58,
-        "move": 0.7619044517709911,
+        "runDamageCumulative": 48,
+        "move": 0.761904680340369,
         "attackState": "attack2",
         "busy": true,
         "joyId": 6,
         "aim": {
-          "jx": 0.368800443790681,
-          "jy": 0.9295085974103718,
-          "hp": 82,
-          "x": 0,
-          "z": 6
+          "jx": 0.778693661790598,
+          "jy": 0.6274043202649705,
+          "hp": 95,
+          "x": 0.32893661203083624,
+          "z": 5.8592002367916285
         }
       },
       "status": "PASS",
@@ -62,9 +67,9 @@
       "method": "لمس همزمان جویاستیک و جاخالی",
       "expected": "جابهجایی > 0.3 و مصونیت",
       "observed": {
-        "moved": 3.891,
-        "dodge": -0.009099999999627493,
-        "inv": 0.05729999999888245
+        "moved": 4.195,
+        "dodge": -0.022599999999627442,
+        "inv": 0.056699999999254985
       },
       "status": "PASS",
       "evidence": "build/qa-111-report.json"
@@ -74,8 +79,8 @@
       "method": "لمس همزمان جویاستیک و پرش",
       "expected": "y>0 و حالت jump/fall",
       "observed": {
-        "y": 1.431381259998755,
-        "vy": 3.282800000008195,
+        "y": 1.000255900003972,
+        "vy": 5.445399999983609,
         "grounded": false,
         "state": "jump"
       },

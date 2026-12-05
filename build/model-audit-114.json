@@ -1,0 +1,110 @@
+[
+  {
+    "id": "knight",
+    "avg": 0.437,
+    "repaired": 4,
+    "meshes": 20
+  },
+  {
+    "id": "mage",
+    "avg": 0.382,
+    "repaired": 7,
+    "meshes": 9
+  },
+  {
+    "id": "ranger",
+    "avg": 0.38,
+    "repaired": 6,
+    "meshes": 9
+  },
+  {
+    "id": "frost",
+    "avg": 0.431,
+    "repaired": 3,
+    "meshes": 10
+  },
+  {
+    "id": "assassin",
+    "avg": 0.412,
+    "repaired": 7,
+    "meshes": 11
+  },
+  {
+    "id": "skeleton",
+    "avg": 0.442,
+    "repaired": 3,
+    "meshes": 9
+  },
+  {
+    "id": "darkArcher",
+    "avg": 0.356,
+    "repaired": 7,
+    "meshes": 8
+  },
+  {
+    "id": "armored",
+    "avg": 0.356,
+    "repaired": 8,
+    "meshes": 9
+  },
+  {
+    "id": "stoneGolem",
+    "avg": 0.383,
+    "repaired": 5,
+    "meshes": 9
+  },
+  {
+    "id": "wraith",
+    "avg": 0.414,
+    "repaired": 6,
+    "meshes": 9
+  },
+  {
+    "id": "darkMage",
+    "avg": 0.417,
+    "repaired": 7,
+    "meshes": 9
+  },
+  {
+    "id": "fireBeast",
+    "avg": 0.358,
+    "repaired": 6,
+    "meshes": 8
+  },
+  {
+    "id": "iceThing",
+    "avg": 0.441,
+    "repaired": 2,
+    "meshes": 8
+  },
+  {
+    "id": "swift",
+    "avg": 0.419,
+    "repaired": 7,
+    "meshes": 11
+  },
+  {
+    "id": "brute",
+    "avg": 0.337,
+    "repaired": 7,
+    "meshes": 8
+  },
+  {
+    "id": "warden",
+    "avg": 0.392,
+    "repaired": 6,
+    "meshes": 10
+  },
+  {
+    "id": "inferno",
+    "avg": 0.365,
+    "repaired": 7,
+    "meshes": 11
+  },
+  {
+    "id": "frostqueen",
+    "avg": 0.462,
+    "repaired": 2,
+    "meshes": 11
+  }
+]

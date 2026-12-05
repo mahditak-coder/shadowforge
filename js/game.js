@@ -166,7 +166,7 @@ export class Game {
           side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
       this.playerRing.rotation.x = -Math.PI / 2;
       this.scene.add(this.playerRing);
-      this.playerLight = new THREE.PointLight(0xffd9a0, 2.4, 7, 2);
+      this.playerLight = new THREE.PointLight(0xffd9a0, 1.6, 7, 2);
       this.scene.add(this.playerLight);
     }
     this.playerRing.visible = true;
@@ -453,7 +453,7 @@ export class Game {
       this.playerRing.material.opacity = 0.55 + Math.sin(this.time * 4) * 0.18;
       this.playerRing.scale.setScalar(this.player.grounded ? 1 : 1.25);
       this.playerLight.position.set(this.player.x, 2.2 + this.player.y, this.player.z);
-      this.playerLight.intensity = 2.2 + Math.sin(this.time * 3) * 0.2;
+      this.playerLight.intensity = 1.6 + Math.sin(this.time * 3) * 0.12;
     }
     if (this.debug) this.updateDebugPanel();
     for (let i = 0; i < this.crystals.length; i++) {
@@ -466,8 +466,25 @@ export class Game {
   }
 
   /* حالتهای تشخیصی A..K — هر کدام یک لایه از زنجیره رندر را جدا میکند */
+  setBrightMaterial(on) {
+    const p = this.player;
+    if (!p) return;
+    if (!this.mBright) this.mBright = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false });
+    if (on) {
+      if (!this._matBackup) {
+        this._matBackup = [];
+        p.root.traverse(o => { if (o.isMesh && o.material?.vertexColors) {
+          this._matBackup.push([o, o.material]); o.material = this.mBright;
+        } });
+      }
+    } else if (this._matBackup) {
+      for (const [o, m] of this._matBackup) o.material = m;
+      this._matBackup = null;
+    }
+  }
   applyDiagMode(mode = '') {
     this.diagMode = mode;
+    this.setBrightMaterial(false);
     const p = this.player;
     this.world.group.visible = true;
     if (p) {
@@ -497,6 +514,7 @@ export class Game {
         break;
       case 'C': if (p) p.root.visible = false; break;
       case 'E': p?.root.traverse(o => { if (o.isMesh && o.material?.color) o.material.color.setRGB(1, 1, 1); }); break;
+      case 'M': this.setBrightMaterial(true); break;
       case 'F': if (p?.actor?.mixer) p.actor.mixer.timeScale = 0; break;
       case 'G': if (p?.actor?.mixer) p.actor.mixer.timeScale = 1; break;
       case 'J': this.cameraFixed = true; break;
@@ -528,8 +546,8 @@ export class Game {
     const probe = g.softwareProbe(true);
     const vis = g.visibilityProbe();
     return [
-      `SHADOWFORGE DIAGNOSTIC REPORT v${'1.1.3'}`,
-      `versionName=1.1.3 versionCode=10103 package=com.aifactory.test.shadowforge`,
+      `SHADOWFORGE DIAGNOSTIC REPORT v${'1.1.4'}`,
+      `versionName=1.1.4 versionCode=10104 package=com.aifactory.test.shadowforge`,
       `webgl=${gl ? (gl.isContextLost() ? 'CONTEXT_LOST' : 'OK') : 'NONE'} error=${gl?.getError?.()}`,
       `webgl2=${gl instanceof WebGL2RenderingContext}`,
       `drawCalls=${r.info.render.calls} triangles=${r.info.render.triangles} programs=${r.info.programs?.length}`,
@@ -540,7 +558,9 @@ export class Game {
       `camera=(${g.camera.position.x.toFixed(1)},${g.camera.position.y.toFixed(1)},${g.camera.position.z.toFixed(1)}) fixed=${g.cameraFixed}`,
       `frustumPass=${box ? new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(
         g.camera.projectionMatrix, g.camera.matrixWorldInverse)).intersectsBox(box) : '-'}`,
-      `material=${(() => { let m = 'none'; p?.root.traverse(o => { if (o.isMesh && o.material?.vertexColors) m = o.material.type; }); return m; })()} vertexColors=true fog=false`,
+      `material=${(() => { let m = 'none'; p?.root.traverse(o => { if (o.isMesh && o.material?.vertexColors) m = o.material.type; }); return m; })()} emissiveFloor=0x2a2a30 light=follow+hemi`,
+      `colorAudit=${JSON.stringify(p?.actor?.colorAudit || {})} brightMaterialMode=${this.diagMode === 'M'}`,
+      `enemyColorAudits=${JSON.stringify(this.enemies.slice(0, 3).map(e => e.actor.colorAudit))}`,
       `animation=${p?.actor.sm.current} timeScale=${p?.actor.mixer.timeScale}`,
       `capsule=${g.capsule ? 'ON' : 'OFF'} pass2=REMOVED`,
       `softwareBodyPixels=${probe.bodyPixels} parts=${JSON.stringify(probe.parts || {})}`,

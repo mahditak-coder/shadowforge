@@ -21,7 +21,8 @@ const modes = [
   ['A','فقط player، بدون محیط/افکت'],['B','player + محیط، بدون افکت'],
   ['C','محیط و افکت بدون player'],['D','همه چیز'],['E','متریال ساده و روشن'],
   ['F','انیمیشن خاموش'],['G','انیمیشن فعال'],['H','بدون پاس دوم'],
-  ['I','پاس دوم (حذفشده)'],['J','دوربین ثابت'],['K','دوربین دنبالکننده']
+  ['I','پاس دوم (حذفشده)'],['J','دوربین ثابت'],['K','دوربین دنبالکننده'],
+  ['M','متریال ساده و روشن برای مقایسه']
 ];
 for (const [m, desc] of modes) {
   await ev(`__GAME__.applyDiagMode('${m}')`); await sleep(180);
@@ -41,12 +42,21 @@ add('capsule', 'کپسول آزمایشی روشن قابل فعال/غیرفع�
   cap.on && !cap.off ? 'PASS' : 'FAIL', 'build/qa-113-report.json');
 const report = await ev('__GAME__.diagReport()');
 const required = ['versionName=1.1.3','webgl=','drawCalls=','player.exists=','playerWorld=',
-  'bbox=','camera=','frustumPass=','material=','animation=','capsule=','softwareBodyPixels=',
-  'webglPixelProbe=','consoleErrors='];
+  'bbox=','camera=','frustumPass=','material=','colorAudit=','enemyColorAudits=',
+  'animation=','capsule=','softwareBodyPixels=','webglPixelProbe=','consoleErrors='];
 const missing = required.filter(k => !String(report).includes(k));
 fs.writeFileSync(new URL('./diag-report.txt', import.meta.url), String(report));
 add('textReport', 'گزارش متنی قابل کپی با تمام فیلدها', { missing, lines: String(report).split('\n').length },
   missing.length === 0 ? 'PASS' : 'FAIL', 'build/diag-report.txt');
+const allModels = await ev(`(() => {
+  const ids=['knight','mage','ranger','frost','assassin','skeleton','darkArcher','armored',
+    'stoneGolem','wraith','darkMage','fireBeast','iceThing','swift','brute','warden','inferno','frostqueen'];
+  return ids.map(id => { const s=__GAME__.modelStats(id); return {id,avg:s.colorAudit.avg,
+    repaired:s.colorAudit.repaired,meshes:s.meshes}; });
+})()`);
+fs.writeFileSync(new URL('./model-audit-114.json', import.meta.url), JSON.stringify(allModels, null, 2));
+add('allModels', '۱۸ مدل با میانگین رنگ بعد از تعمیر > ۰٫۲۵', allModels,
+  allModels.every(m => m.avg > 0.25 && m.meshes > 5) ? 'PASS' : 'FAIL', 'build/model-audit-114.json');
 const iso = await ev('(()=>{const r=__GAME__.softwareProbe(true);return {pixels:r.bodyPixels,parts:r.parts};})()');
 add('silhouette', 'پیکسل بدن > ۵۰۰ و اجزا > ۰', iso,
   iso.pixels > 500 && Object.values(iso.parts || {}).every(p => p.pixels > 0) ? 'PASS' : 'FAIL', 'build/qa-113-report.json');
