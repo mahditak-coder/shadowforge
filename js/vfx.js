@@ -183,9 +183,9 @@ export class VFX {
     this.explosion(x, 0.5, z, color, 3.2);
   }
   damageNumber(x, y, z, value, crit = false, color = null) {
-    if (!this.overlay || this.quality < 0.5) return;
+    if (!this.overlay) return;
     const el = document.createElement('div');
-    el.className = 'dmg-num' + (crit ? ' crit' : '');
+    el.className = 'dmg-num' + (crit ? ' crit' : '') + (this.quality < 0.5 ? ' compact' : '');
     el.textContent = Math.round(value);
     if (color) el.style.color = color;
     this.overlay.appendChild(el);

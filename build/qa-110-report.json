@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-05T01:01:31.520Z",
+  "started": "2026-12-05T01:42:21.638Z",
   "checks": {
     "version": {
       "version": "ok",
@@ -20,8 +20,8 @@
     "jump": {
       "airborne": {
         "grounded": false,
-        "y": 1.3063472200000048,
-        "vy": 3.3070000000000004,
+        "y": 1.4270772999998624,
+        "vy": 1.8659999999999994,
         "state": "jump"
       },
       "landed": {
@@ -33,26 +33,26 @@
     },
     "simultaneousMoveAttack": {
       "before": {
-        "x": 3.9958881346203614,
-        "z": 11.511831481728168,
+        "x": -7.648628060135094,
+        "z": 10.532821135800278,
         "hp": 128
       },
       "during": {
-        "x": 3.9812524602449537,
-        "z": 11.595822604971934,
+        "x": -7.455572705187042,
+        "z": 10.220295069992638,
         "hp": 113,
         "combo": 0,
         "attackState": null,
         "moveMag": 0.6147448004078241,
-        "speed": 1.640162286505996
+        "speed": 2.105107398822476
       },
-      "moved": false,
+      "moved": true,
       "damaged": true,
       "pass": true
     },
     "simultaneousMoveDodge": {
-      "dodgeTime": 0.10669999999995347,
-      "invuln": 0.20669999999995348,
+      "dodgeTime": 0.10709999999962744,
+      "invuln": 0.20709999999962744,
       "move": {
         "x": 0.4066790139733377,
         "y": -0.40667901397333767
@@ -60,8 +60,8 @@
       "pass": true
     },
     "comboInput": {
-      "combo": 1,
-      "state": "attack"
+      "combo": 2,
+      "state": "attack2"
     },
     "hitStop": {
       "triggered": true,

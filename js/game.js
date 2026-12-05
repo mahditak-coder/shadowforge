@@ -1,6 +1,7 @@
 /* موتور بازی: صحنه، دوربین ایزومتریک، موجها، پرتابهها و حلقهٔ اصلی */
 import * as THREE from '../vendor/three/three.module.js';
 import { GLTFLoader } from '../vendor/three/GLTFLoader.js';
+import { modelStats } from './characters.js';
 import { ZONES, QUALITY, ENEMIES, BOSSES } from './config.js';
 import { Fighter, Enemy } from './combat.js';
 import { World } from './world.js';
@@ -15,7 +16,8 @@ export class Game {
   constructor(canvas) {
     this.canvas = canvas;
     this.scene = new THREE.Scene();
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true,
+      powerPreference: 'high-performance', preserveDrawingBuffer: true });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.2;
@@ -447,6 +449,90 @@ export class Game {
     this.renderer.render(this.scene, this.camera);
   }
 
+  /* تست پیکسلی واقعی: دو رندر از همان صحنه، یکی با قهرمان و یکی بدون او.
+     حلقهٔ زمینی و نور همراه در هر دو رندر خاموشاند، پس تفاوت فقط بدن و سلاح قهرمان است. */
+  visibilityProbe() {
+    const r = this.renderer, p = this.player;
+    const out = { ok: false, lost: r.getContext().isContextLost() };
+    if (!p || out.lost) return out;
+    const gl = r.getContext();
+    const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+    const ring = this.playerRing, light = this.playerLight;
+    const ringVis = ring?.visible, lightVis = light?.visible;
+    if (ring) ring.visible = false;
+    if (light) light.visible = false;
+    const shot = withHero => {
+      const vis = p.root.visible;
+      p.root.visible = withHero;
+      r.render(this.scene, this.camera);
+      const stats = { calls: r.info.render.calls, triangles: r.info.render.triangles };
+      const buf = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+      p.root.visible = vis;
+      return { buf, stats };
+    };
+    try {
+      const withHeroShot = shot(true), withoutShot = shot(false);
+      const withHero = withHeroShot.buf, without = withoutShot.buf;
+      let count = 0, any = 0, maxDiff = 0, minx = w, miny = h, maxx = -1, maxy = -1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const d = Math.abs(withHero[i] - without[i]) + Math.abs(withHero[i+1] - without[i+1]) +
+          Math.abs(withHero[i+2] - without[i+2]);
+        if (d > maxDiff) maxDiff = d;
+        if (d > 5) any++;
+        if (d > 30) { count++; if (x < minx) minx = x; if (x > maxx) maxx = x;
+          if (y < miny) miny = y; if (y > maxy) maxy = y; }
+      }
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const si = ((h - 1 - y) * w + x) * 4, di = (y * w + x) * 4;
+        img.data[di] = withHero[si]; img.data[di+1] = withHero[si+1];
+        img.data[di+2] = withHero[si+2]; img.data[di+3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      if (count > 0) {
+        ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = 2;
+        ctx.strokeRect(minx, miny, maxx - minx + 1, maxy - miny + 1);
+      }
+      Object.assign(out, {
+        ok: true, width: w, height: h, heroPixels: count, anyDiffPixels: any, maxDiff,
+        ratio: +(count / (w * h)).toFixed(5),
+        bbox: count ? [minx, miny, maxx, maxy] : null,
+        dataUrl: cv.toDataURL('image/png'),
+        drawCallsWithHero: withHeroShot.stats.calls, drawCallsWithout: withoutShot.stats.calls,
+        trianglesWithHero: withHeroShot.stats.triangles, trianglesWithout: withoutShot.stats.triangles
+      });
+    } catch (e) {
+      out.error = String(e?.message || e).slice(0, 200);
+    } finally {
+      if (ring) ring.visible = ringVis;
+      if (light) light.visible = lightVis;
+    }
+    return out;
+  }
+
+  togglePhotoMode() {
+    let view = document.getElementById('photo-view');
+    if (view) { view.remove(); return false; }
+    const res = this.visibilityProbe();
+    if (!res.ok) { this.ui?.toast('رندر واقعی در دسترس نیست'); return false; }
+    view = document.createElement('div');
+    view.id = 'photo-view';
+    view.style.cssText = 'position:fixed;inset:0;z-index:9998;background:rgba(3,5,10,.96);display:flex;' +
+      'flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e9e2d4;font:16px Tahoma';
+    const img = document.createElement('img');
+    img.src = res.dataUrl;
+    img.style.cssText = 'width:min(92vw,1100px);border:2px solid #d9a441;image-rendering:pixelated';
+    const label = document.createElement('div');
+    label.textContent = `پیکسلهای بدن قهرمان: ${res.heroPixels} | بسته: ${JSON.stringify(res.bbox)} | P برای بستن`;
+    view.append(img, label);
+    view.addEventListener('click', () => view.remove());
+    document.body.appendChild(view);
+    return true;
+  }
+
   updateDebugPanel() {
     const el = document.getElementById('debug-panel');
     if (!el || !this.player) return;
@@ -488,6 +574,9 @@ export class Game {
       get hitStop() { return g.hitStop; },
       get debug() { return g.debug; },
       jump: () => g.player?.jump(),
+      applyQuality: name => g.applyQuality(name),
+      modelStats: id => modelStats(id),
+      visibilityProbe: () => g.visibilityProbe(),
       startLevel: i => g.startLevel(i),
       quit: () => g.quit(),
       spawn: (t, boss = false) => g.spawnEnemy(t, boss),

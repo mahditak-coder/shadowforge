@@ -38,7 +38,7 @@
         <h1 class="game-title">SHADOWFORGE</h1>
         <p class="title-sub">سرزمینهای آشوب</p>
         <p class="flavor">«آهنجاهی که در سایهها میسوزد، هرگز خاموش نمیشود.»</p>
-        <div class="version-tag">نسخهٔ ۱٫۱٫۰ — بیلد اندروید</div>
+        <div class="version-tag">نسخهٔ ۱٫۱٫۱ — بیلد اندروید</div>
       </div>
       <div class="menu-actions">
         <button id="menu-continue" class="btn btn-primary">ادامهٔ نبرد</button>
@@ -79,7 +79,7 @@
   <section id="screen-shop" class="screen">
     <div class="panel wide">
       <header class="panel-head"><h2>انبار آهنگر</h2><button class="icon-btn back" data-back="screen-menu">✕</button></header>
-      <p class="souls-line">روح\u200cهای گردآوری\u200cشده: <b id="shop-souls">۰</b></p>
+      <p class="souls-line">روح‌های گردآوری‌شده: <b id="shop-souls">۰</b></p>
       <div id="shop-list" class="shop-list"></div>
       <div class="panel-actions"><button class="btn back" data-back="screen-menu">بازگشت</button></div>
     </div>
@@ -104,6 +104,9 @@
           <label class="row"><span>جابهجایی افقی دکمهها</span><input id="set-offset-x" type="range" min="-80" max="80"><b id="val-offset-x"></b></label>
           <label class="row"><span>جابهجایی عمودی دکمهها</span><input id="set-offset-y" type="range" min="-80" max="80"><b id="val-offset-y"></b></label>
           <label class="row"><span>جابهجایی جویاستیک</span><input id="set-joy-x" type="range" min="-80" max="80"><b id="val-joy-x"></b></label>
+          <label class="row"><span>اندازهٔ دکمهها</span><input id="set-btn-size" type="range" min="80" max="140"><b id="val-btn-size"></b></label>
+          <label class="row"><span>شفافیت دکمهها</span><input id="set-btn-alpha" type="range" min="50" max="100"><b id="val-btn-alpha"></b></label>
+          <button id="btn-reset-layout" class="btn">بازگردانی چیدمان پیشفرض</button>
           <p class="hint">جویاستیک چپ برای حرکت، دکمههای راست برای مبارزه. تغییرات ذخیره میشوند.</p>
         </div>
       </div>
@@ -119,7 +122,7 @@
     <div class="panel wide">
       <header class="panel-head"><h2>راهنمای نبرد</h2><button class="icon-btn back" data-back="screen-menu">✕</button></header>
       <div class="guide-grid">
-        <div><h3>حرکت</h3><p>جویاستیک سمت چپ. کیبورد: WASD یا جهت\u200cنما.</p></div>
+        <div><h3>حرکت</h3><p>جویاستیک سمت چپ. کیبورد: WASD یا جهت‌نما.</p></div>
         <div><h3>حمله و کمبو</h3><p>دکمهٔ شمشیر یا J. سه ضربهٔ پیاپی کمبوی کامل میسازد؛ ضربهٔ سوم قویتر است.</p></div>
         <div><h3>پرش</h3><p>دکمهٔ پرش یا Space. برای اجتناب از حملات زمینی باس پرش کنید.</p></div>
         <div><h3>جاخالی</h3><p>دکمهٔ K. هنگام جاخالی بیآسیب میشوید.</p></div>
@@ -138,6 +141,7 @@
         <div id="hud-zone" class="zone-name">ویرانههای نفرینشده</div>
         <div id="hud-wave" class="wave-info">موج ۱ / ۳</div>
       <div id="hud-objective" class="objective-info">هدف: نابودی دشمنان</div>
+      <div class="status-row"><span id="hud-combo" class="combo-tag">کمبو ۰</span><span id="hud-jump" class="jump-tag">پرش: آماده</span></div>
       </div>
       <div id="boss-wrap" class="boss-wrap hidden">
         <div id="boss-name" class="boss-name">نگهبان ویرانهها</div>

@@ -1,6 +1,6 @@
 /* مبارزه: قهرمان، هوش مصنوعی دشمن، باسهای چندمرحلهای، پرتابهها */
 import * as THREE from '../vendor/three/three.module.js';
-import { makeCharacter, updateCharacter, disposeCharacter } from './characters.js';
+import { makeCharacter, updateCharacter, disposeCharacter, flashCharacter } from './characters.js';
 import { HEROES, ENEMIES, BOSSES } from './config.js';
 import { upgradeBonus, save } from './save.js';
 import { clamp, damp, dampAngle, dist, dist2, angleTo, inArc, nearest, rand, chance, TAU } from './utils.js';
@@ -38,6 +38,7 @@ export class Fighter {
     this.attackTime = 0;
     this.attackHit = false;
     this.combo = 0;
+    this.attackLog = [];
     this.queued = false;
     this.cooldowns = { dodge: 0, special: 0 };
     this.charge = 0;
@@ -127,14 +128,18 @@ export class Fighter {
       if (this.attackTime >= dur) {
         if (this.queued && this.combo < 3) {
           this.queued = false;
-          this.startAttack(this.combo + 1);
+          const next = this.combo + 1;
+          this.attackState = null;
+          this.startAttack(next);
         } else {
           this.attackState = null; this.combo = 0;
           this.actor.sm.set('idle', true);
         }
       }
       const dampen = 1 - clamp(this.attackTime / dur, 0, 1) * 0.55;
-      this.vx *= dampen; this.vz *= dampen;
+      const moveFactor = 0.6 * dampen;
+      this.vx = damp(this.vx, mx * this.speed * moveFactor, 12, dt);
+      this.vz = damp(this.vz, mz * this.speed * moveFactor, 12, dt);
     } else {
       const effSpeed = this.speed * (this.actor.effects.frozen > 0 ? 0.45 : 1);
       this.vx = damp(this.vx, mx * effSpeed, 12, dt);
@@ -184,6 +189,13 @@ export class Fighter {
     this.attackState = stage;
     this.attackTime = 0; this.attackHit = false;
     this.combo = index; this.queued = false;
+    this.attackLog.push(stage);
+    if (this.attackLog.length > 30) this.attackLog.shift();
+    const inp = this.game.input;
+    if (inp && Math.hypot(inp.move.x, inp.move.y) < 0.4) {
+      const t = nearest(this.game.enemies, this.x, this.z, this.range * 1.6);
+      if (t) this.facing = angleTo(this.x, this.z, t.x, t.z);
+    }
     this.actor.sm.set(stage, true);
     this.game.audio.play('swing');
     return true;
@@ -334,6 +346,7 @@ export class Fighter {
     this.hp -= dmg;
     this.invuln = 0.42;
     this.hitFlash = 0.2;
+    flashCharacter(this.actor, 0.18);
     this.charge = Math.min(100, this.charge + 2.5);
     this.game.vfx.damageNumber(this.x, 1.7, this.z, dmg, false, '#ff8f8f');
     this.game.vfx.sparks(this.x, 1.1, this.z, 0xff6666, this.facing + Math.PI, 8);
@@ -593,6 +606,8 @@ export class Enemy {
     const dmg = Math.max(1, Math.round(amount * (1 - armor)));
     this.hp -= dmg;
     this.flash = 0.12;
+    flashCharacter(this.actor, 0.12);
+    this.game.runDamage += dmg;
     if (!dot) {
       this.game.vfx.damageNumber(this.x, 1.7 * (this.def.scale||1), this.z, dmg,
         dmg > this.dmg * 1.4, this.isBoss ? '#ffd76a' : null);

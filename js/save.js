@@ -11,7 +11,7 @@ const DEFAULTS = {
   upgrades: { might: 0, vitality: 0, swift: 0, focus: 0 },
   stats: { kills: 0, deaths: 0, bosses: 0, damage: 0 },
   settings: { quality: 'medium', music: 45, sfx: 75, shake: 100, sensitivity: 100, size: 100,
-    offsetX: 0, offsetY: 0, joyX: 0, joyY: 0 }
+    offsetX: 0, offsetY: 0, joyX: 0, joyY: 0, btnSize: 100, btnAlpha: 90 }
 };
 
 function deepMerge(base, over) {

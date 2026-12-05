@@ -13,9 +13,11 @@ const BOX_FACES = [
   { n: [0,-1, 0],  v: [[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]] }
 ];
 
+let boxCounter = 0;
 class VoxelBatch {
   constructor() { this.pos = []; this.nor = []; this.col = []; this.idx = []; this.count = 0; }
   add(x, y, z, sx, sy, sz, color, rotY = 0) {
+    boxCounter++;
     const c = new THREE.Color(color);
     const cos = Math.cos(rotY), sin = Math.sin(rotY);
     for (const face of BOX_FACES) {
@@ -94,7 +96,7 @@ function addGlow(parent, color, x, y, z, size = 0.22) {
 function buildBody(root, cfg) {
   const rig = {};
   rig.root = root;
-  rig.hips = joint('hips', root, 0, cfg.hipY ?? 0.62, 0);
+  rig.hips = joint('hips', root, 0, (cfg.hipY ?? 0.62) + 0.07, 0);
   rig.torso = joint('torso', rig.hips, 0, 0.12, 0);
   rig.head = joint('head', rig.torso, 0, cfg.headY ?? 0.52, 0);
   rig.armL = joint('armL', rig.torso, -(cfg.shoulder ?? 0.30), 0.34, 0);
@@ -607,6 +609,15 @@ export function makeCharacter(id, opts = {}) {
   for (const [k, c] of Object.entries(clips)) actions[k] = mixer.clipAction(c);
   const actor = { root, rig, mixer, actions, actionList: Object.values(actions), cfg, id, isHero, isBoss: !!boss,
     shadow: null, alive: true, sm: null, effects: { frozen: 0, burning: 0 } };
+  /* هر بازیگر کپی اختصاصی از متریالها دارد تا فلاش ضربه روی بقیه اثر نگذارد */
+  actor.flashMaterials = [];
+  root.traverse(o => {
+    if (o.isMesh && o.material?.isMeshStandardMaterial) {
+      o.material = o.material.clone();
+      actor.flashMaterials.push({ mat: o.material, emissive: o.material.emissive.clone() });
+    }
+  });
+  actor.flash = 0;
   actor.sm = new CharacterStateMachine(actor);
   actor.sm.set('idle', true);
   return actor;
@@ -625,14 +636,20 @@ export function updateCharacter(actor, dt) {
     actor._frostTint = false;
     actor.root.scale.setScalar(actor.cfg.scale);
   }
+  if (actor.flash > 0) {
+    actor.flash = Math.max(0, actor.flash - dt);
+    const k = actor.flash / 0.18;
+    for (const e of actor.flashMaterials)
+      e.mat.emissive.copy(e.emissive).add(new THREE.Color(0xff7a5a).multiplyScalar(k * 0.85));
+    actor._flashing = true;
+  } else if (actor._flashing) {
+    for (const e of actor.flashMaterials) e.mat.emissive.copy(e.emissive);
+    actor._flashing = false;
+  }
 }
 
-export function setCharacterTint(actor, factor) {
-  actor.root.traverse(o => {
-    if (o.isMesh && o.material.userData?.baseColor !== undefined) {
-      // reserved for future hit-flash material swap
-    }
-  });
+export function flashCharacter(actor, duration = 0.18) {
+  if (actor) actor.flash = Math.max(actor.flash, duration);
 }
 
 export function disposeCharacter(actor) {
@@ -640,4 +657,19 @@ export function disposeCharacter(actor) {
     if (o.isMesh && o.geometry) o.geometry.dispose();
     if (o.isSprite && o.material) o.material.dispose();
   });
+  if (actor.flashMaterials) for (const e of actor.flashMaterials) e.mat.dispose();
+}
+
+/* آمار واقعی مدل: تعداد جعبهها، مشها و رئوس — بدون اعداد تخمینی */
+export function modelStats(id = 'knight') {
+  boxCounter = 0;
+  const actor = makeCharacter(id);
+  let meshes = 0, vertices = 0, sprites = 0;
+  actor.root.traverse(o => {
+    if (o.isMesh) { meshes++; vertices += o.geometry?.attributes?.position?.count || 0; }
+    if (o.isSprite) sprites++;
+  });
+  const stats = { id, boxes: boxCounter, meshes, vertices, sprites };
+  disposeCharacter(actor);
+  return stats;
 }

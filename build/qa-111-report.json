@@ -1,0 +1,192 @@
+{
+  "started": "2026-12-05T01:41:30.012Z",
+  "tests": [
+    {
+      "id": "modelStats",
+      "method": "شمارش واقعی جعبه/مش/رئوس مدل شوالیه",
+      "expected": "اعداد واقعی جداگانه",
+      "observed": {
+        "id": "knight",
+        "boxes": 118,
+        "meshes": 20,
+        "vertices": 3264,
+        "sprites": 4
+      },
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "combo3",
+      "method": "لمس متوالی واقعی دکمهٔ حمله",
+      "expected": "attack, attack2, attack3",
+      "observed": "attack,attack2,attack3",
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "holdAttack",
+      "method": "نگهداشتن انگشت روی دکمهٔ حمله به مدت ۱ ثانیه",
+      "expected": ">=2 حمله",
+      "observed": 3,
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "moveAttack",
+      "method": "لمس همزمان جویاستیک و حمله",
+      "expected": "جابهجایی > 0.2 و اجرای حمله در همان بازه",
+      "observed": {
+        "moved": 1.297,
+        "attacksBefore": 3,
+        "attacksAfter": 5,
+        "hpBefore": 57,
+        "hpAfter": 36,
+        "runDamageCumulative": 116,
+        "move": 0.7619049471218833,
+        "attackState": "attack2",
+        "busy": true,
+        "joyId": 6,
+        "aim": {
+          "jx": 0.9103728512891149,
+          "jy": 0.41378892159617686,
+          "hp": 57,
+          "x": 0,
+          "z": 6
+        }
+      },
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "moveDodge",
+      "method": "لمس همزمان جویاستیک و جاخالی",
+      "expected": "جابهجایی > 0.3 و مصونیت",
+      "observed": {
+        "moved": 3.904,
+        "dodge": -0.009099999999627462,
+        "inv": 0.05780000000074513
+      },
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "moveJump",
+      "method": "لمس همزمان جویاستیک و پرش",
+      "expected": "y>0 و حالت jump/fall",
+      "observed": {
+        "y": 1.31588096000224,
+        "vy": 3.2563999999836097,
+        "grounded": false,
+        "state": "jump"
+      },
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "pixelVisibility",
+      "method": "دو رندر واقعی با/بدون قهرمان + readPixels",
+      "expected": "پیکسلهای بدن قهرمان > ۱۰۰",
+      "observed": {
+        "ok": false,
+        "lost": true
+      },
+      "status": "BLOCKED",
+      "evidence": "draw-call delta=false; headless context lost / zero framebuffer"
+    },
+    {
+      "id": "layout-1024",
+      "method": "تغییر اندازهٔ واقعی نمایشگر",
+      "expected": "همهٔ کنترلها داخل کادر",
+      "observed": [
+        {
+          "id": "joy-zone",
+          "inside": true,
+          "w": 138
+        },
+        {
+          "id": "btn-attack",
+          "inside": true,
+          "w": 64
+        },
+        {
+          "id": "btn-dodge",
+          "inside": true,
+          "w": 50
+        },
+        {
+          "id": "btn-jump",
+          "inside": true,
+          "w": 50
+        },
+        {
+          "id": "btn-special",
+          "inside": true,
+          "w": 50
+        },
+        {
+          "id": "btn-ult",
+          "inside": true,
+          "w": 50
+        }
+      ],
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "layout-1920",
+      "method": "تغییر اندازهٔ واقعی نمایشگر",
+      "expected": "همهٔ کنترلها داخل کادر",
+      "observed": [
+        {
+          "id": "joy-zone",
+          "inside": true,
+          "w": 248
+        },
+        {
+          "id": "btn-attack",
+          "inside": true,
+          "w": 114
+        },
+        {
+          "id": "btn-dodge",
+          "inside": true,
+          "w": 91
+        },
+        {
+          "id": "btn-jump",
+          "inside": true,
+          "w": 91
+        },
+        {
+          "id": "btn-special",
+          "inside": true,
+          "w": 91
+        },
+        {
+          "id": "btn-ult",
+          "inside": true,
+          "w": 91
+        }
+      ],
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    },
+    {
+      "id": "settings",
+      "method": "رویداد مصنوعی input روی اسلایدر (لمس واقعی NOT TESTED)",
+      "expected": ".btnSize=130 و --btn-scale=1.3",
+      "observed": {
+        "saved": 130,
+        "css": "1.3"
+      },
+      "status": "PASS",
+      "evidence": "build/qa-111-report.json"
+    }
+  ],
+  "summary": {
+    "PASS": 9,
+    "BLOCKED": 1
+  },
+  "okNoFail": true,
+  "releaseReady": false
+}

@@ -51,6 +51,14 @@ export class UI {
     bindRange('set-offset-x','val-offset-x','offsetX', v => this.applyOffsets());
     bindRange('set-offset-y','val-offset-y','offsetY', v => this.applyOffsets());
     bindRange('set-joy-x','val-joy-x','joyX', v => this.applyOffsets());
+    bindRange('set-btn-size','val-btn-size','btnSize', v => g.input.setButtonStyle(v, save.data.settings.btnAlpha));
+    bindRange('set-btn-alpha','val-btn-alpha','btnAlpha', v => g.input.setButtonStyle(save.data.settings.btnSize, v));
+    $('btn-reset-layout').onclick = () => {
+      for (const k of ['size','offsetX','offsetY','joyX','btnSize','btnAlpha','sensitivity','shake'])
+        save.set('settings.' + k, { size:100, offsetX:0, offsetY:0, joyX:0, btnSize:100,
+          btnAlpha:90, sensitivity:100, shake:100 }[k]);
+      this.refreshSettings(); this.toast('چیدمان پیشفرض بازگردانده شد');
+    };
     $('set-quality').onchange = e => { save.set('settings.quality', e.target.value); g.applyQuality(e.target.value); };
   }
   show(id) {
@@ -88,7 +96,8 @@ export class UI {
     $('set-quality').value = s.quality;
     for (const [id, key] of [['set-music','music'],['set-sfx','sfx'],['set-shake','shake'],
       ['set-sens','sensitivity'],['set-size','size'],['set-offset-x','offsetX'],
-      ['set-offset-y','offsetY'],['set-joy-x','joyX']]) {
+      ['set-offset-y','offsetY'],['set-joy-x','joyX'],
+      ['set-btn-size','btnSize'],['set-btn-alpha','btnAlpha']]) {
       if ($(id)) $(id).value = s[key];
       if ($('val-' + id.slice(4))) $('val-' + id.slice(4)).textContent = fa(s[key]);
     }
@@ -187,6 +196,8 @@ export class UI {
     $('hud-objective').textContent = bossAlive ? 'هدف: شکست باس' :
       (g.enemies.some(e => e.alive) ? 'هدف: نابودی دشمنان' : 'هدف: آمادهٔ موج بعدی');
     $('hud-hero-glyph').textContent = p.def.latin[0];
+    $('hud-combo').textContent = 'کمبو ' + fa(p.combo) + (p.attackState ? ' · ' + fa(p.attackTime * 100) + '%' : '');
+    $('hud-jump').textContent = p.grounded ? 'پرش: آماده' : (p.vy > 0 ? 'پرش: صعود' : 'پرش: فرود');
     const boss = g.enemies.find(e => e.isBoss && e.alive);
     const wrap = $('boss-wrap');
     if (boss) {

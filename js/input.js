@@ -31,6 +31,10 @@ export class Input {
     this.size = clamp(pct / 100, 0.7, 1.5);
     document.documentElement.style.setProperty('--ctrl-scale', String(this.size));
   }
+  setButtonStyle(sizePct, alphaPct) {
+    document.documentElement.style.setProperty('--btn-scale', String(clamp(sizePct / 100, 0.7, 1.5)));
+    document.documentElement.style.setProperty('--btn-alpha', String(clamp(alphaPct / 100, 0.4, 1)));
+  }
   setOffset(id, x, y) {
     this.offsets[id] = { x, y };
     const el = document.getElementById(id);
@@ -41,6 +45,7 @@ export class Input {
   }
   applyLayout(settings = {}) {
     this.setSize(settings.size ?? 100);
+    this.setButtonStyle(settings.btnSize ?? 100, settings.btnAlpha ?? 90);
     this.sensitivity = (settings.sensitivity ?? 100) / 100;
     for (const [id] of ACTIONS) {
       const o = settings.offsets?.[id] || { x: 0, y: 0 };
@@ -110,6 +115,8 @@ export class Input {
     window.addEventListener('touchcancel', joyEnd);
 
     this.lastAction = {};
+    this.held = {};
+    this.lastRepeat = 0;
     for (const [id, action] of ACTIONS) {
       const el = document.getElementById(id);
       if (!el) continue;
@@ -119,11 +126,12 @@ export class Input {
         const now = performance.now();
         if (now - (this.lastAction[action] || 0) < 80) return; /* همان لمس دوبار شمارش نشود */
         this.lastAction[action] = now;
+        if (action === 'attack') this.held.attack = true;
         this.queue.push(action);
         this.game.audio?.init();
         el.classList.add('pressed');
       };
-      const up = () => el.classList.remove('pressed');
+      const up = () => { if (action === 'attack') this.held.attack = false; el.classList.remove('pressed'); };
       el.addEventListener('pointerdown', press);
       el.addEventListener('touchstart', press, { passive: false });
       el.addEventListener('pointerup', up);
@@ -145,6 +153,7 @@ export class Input {
       else if (k === 'k') this.queue.push('dodge');
       else if (k === 'l') this.queue.push('special');
       else if (k === 'u') this.queue.push('ult');
+      else if (k === 'p') this.game.togglePhotoMode();
       else if (k === 'escape') this.game.togglePause();
       if (e.key.startsWith('Arrow')) e.preventDefault();
     });
@@ -157,6 +166,11 @@ export class Input {
     this.move.y = -jx * Math.sin(a) - jy * Math.cos(a);
   }
   update() {
+    /* نگه داشتن دکمهٔ حمله: تکرار با فاصلهٔ کنترلشده */
+    if (this.enabled && this.held.attack) {
+      const now = performance.now();
+      if (now - this.lastRepeat > 280) { this.lastRepeat = now; this.queue.push('attack'); }
+    }
     let kx = 0, ky = 0;
     if (this.keys.has('a') || this.keys.has('arrowleft')) kx -= 1;
     if (this.keys.has('d') || this.keys.has('arrowright')) kx += 1;
@@ -171,5 +185,5 @@ export class Input {
     }
   }
   take() { const q = this.queue; this.queue = []; return q; }
-  clear() { this.queue.length = 0; this.keys.clear(); this.joyId = null; this.lastAction = {}; this.raw.x = this.raw.y = 0; this.move.x = this.move.y = 0; }
+  clear() { this.queue.length = 0; this.keys.clear(); this.joyId = null; this.lastAction = {}; this.held = {}; this.raw.x = this.raw.y = 0; this.move.x = this.move.y = 0; }
 }
